@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)http://127.0.0.1:8765/app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improved Multimodal GraphRAG — Long-Document QA System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Improved Multimodal GraphRAG — Long-Document QA System_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.75);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 20px;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropzone {
+      border: 2px dashed rgba(99, 102, 241, 0.4);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .dropzone:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.08);
+    }
+    input[type=file] { display: none; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .input-group input[type=text] {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .input-group input[type=text]:focus {
+      outline: 2px solid var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .badge-info { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .doc-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .answer-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      line-height: 1.6;
+      border-left: 4px solid var(--primary);
+    }
+    .evidence-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .evidence-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.75rem; color: var(--text-muted); }
+    .citation-pill {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .citation-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .page-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 0 2px;
+    }
+    .evidence-highlight {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s ease;
+    }
+    .answer-box h3, .answer-box h4 {
+      color: #a5b4fc;
+      margin: 14px 0 6px 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .answer-box h3 {
+      font-size: 1.12rem;
+      border-bottom: 1px solid rgba(165, 180, 252, 0.2);
+      padding-bottom: 6px;
+      margin-top: 18px;
+    }
+    .answer-box p {
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+    .answer-box ul, .answer-box ol {
+      margin: 6px 0 12px 22px;
+      color: #e2e8f0;
+    }
+    .answer-box li {
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+    .answer-box li strong {
+      color: #c4b5fd;
+    }
+    .answer-box code {
+      background: rgba(99, 102, 241, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: #c4b5fd;
+    }
+    .diagram-gallery {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .diagram-gallery-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .diagram-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .diagram-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .diagram-img {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .diagram-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.4;
+      text-align: left;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .retrieval-mode-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .tabs-nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn.active {
+      color: #ffffff;
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(99, 102, 241, 0.55);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+    .tab-badge {
+      background: rgba(99, 102, 241, 0.35);
+      color: #c4b5fd;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: tabFadeIn 0.25s ease-in-out;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Improved Multimodal GraphRAG</h1>
+      <p>Long-Document Question Answering with Confidence-Aware Knowledge Graph &amp; Grounded Evidence Verification</p>
+    </header>
+
+    <div class="grid">
+      <!-- Left Column: Upload & Inventory -->
+      <div>
+        <div class="card">
+          <h2><span>📁 Document Upload</span></h2>
+          <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+            <p><strong>Click to choose PDF</strong> or drag &amp; drop</p>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Supports research papers, books, manuals, &amp; forms</p>
+          </div>
+          <input type="file" id="fileInput" accept="application/pdf" onchange="uploadFile()">
+          <p id="uploadStatus" style="margin-top:12px; font-size:0.85rem; color:var(--text-muted);"></p>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>📚 Indexed Documents</span>
+            <button id="btnClearAll" class="btn-danger" style="display: inline-block;" onclick="clearAllDocuments()">Clear All</button>
+          </h2>
+          <div id="docList">
+              <div class="doc-item">
+                <div class="doc-info">
+                  <span>📄 <strong>2026.tacl-1.29.pdf</strong></span>
+                  <span class="badge badge-info">29 p / 102 c</span>
+                </div>
+                <button class="btn-danger" onclick="deleteDocument('default-tacl-paper')">Remove</button>
+              </div>
+            </div>
+        </div>
+
+        <div class="card">
+          <h2><span>🕸️ Knowledge Graph Stats</span></h2>
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-val" id="statEntities">1511</div><div class="stat-lbl">ENTITIES</div></div>
+            <div class="stat-box"><div class="stat-val" id="statEdges">50591</div><div class="stat-lbl">RELATIONS</div></div>
+            <div class="stat-box"><div class="stat-val" id="statChunks">102</div><div class="stat-lbl">CHUNKS</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Question Answering -->
+      <div>
+        <div class="card">
+          <h2><span>❓ Document Question Answering</span></h2>
+          <div class="input-group">
+            <input type="text" id="questionInput" placeholder="Ask a question, request a summary, or query relationship..." onkeydown="if(event.key==='Enter') askQuestion()">
+            <button class="btn" onclick="askQuestion()">Ask Question</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <label style="font-size:0.85rem; color:var(--text-muted);">Top-K Evidence: <span id="topKVal">5</span>
+              <input type="range" id="topK" min="1" max="10" value="5" oninput="document.getElementById('topKVal').textContent=this.value" style="vertical-align:middle; margin-left:8px;">
+            </label>
+            <span id="modeBadge" class="badge badge-success">🔗 Semantic + Graph + LLM</span>
+          </div>
+
+          <!-- Tabs Navigation -->
+          <div class="tabs-nav">
+            <button id="tabBtnAnswer" class="tab-btn active" onclick="switchTab('answer')">
+              <span>💡 Grounded Answer</span>
+            </button>
+            <button id="tabBtnEvidence" class="tab-btn" onclick="switchTab('evidence')">
+              <span>📑 Retrieved Evidences</span>
+              <span id="evidenceCountBadge" class="tab-badge">4</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Answer Content -->
+          <div id="tabContentAnswer" class="tab-pane active">
+            <div id="answerBox" class="answer-box"><h3>Summary of Key Results The evaluation of GraphRAG across different modular configurations demonstrates that knowledge graph quality, clustering granularity, and report generation methods significantly impact factual specificity and downstream QA accuracy <a href="http://127.0.0.1:8765/app/#card-E1" class="citation-pill" onclick="highlightEvidence('E1'); return false;">E1</a> <a href="http://127.0.0.1:8765/app/#card-E2" class="citation-pill" onclick="highlightEvidence('E2'); return false;">E2</a> <a href="http://127.0.0.1:8765/app/#card-E3" class="citation-pill" onclick="highlightEvidence('E3'); return false;">E3</a> <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. ## Triple Extraction Quality - <strong>Upper Bound</strong>: Manually annotated knowledge graph triples achieve the highest overall performance, establishing an upper bound for downstream QA performance <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. - <strong>SLM-SFT vs. LLM-ICL</strong>: Among automatic extraction methods, supervised fine-tuning of small language models (<strong>SLM-SFT</strong>) consistently outperforms in-context learning with LLMs (<strong>LLM-ICL</strong>). SLM-SFT achieves performance gains of <strong>+2.9 Answer Recall</strong> and <strong>+6.1 Evidence Recall@10</strong> on CDR-QA, alongside <strong>+3.7 Answer Recall</strong> and <strong>+27.4 Evidence Recall@10</strong> on DocRED-QA <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. - <strong>Impact of Precision</strong>: The performance advantage of SLM-SFT is primarily driven by its superior extraction precision (66.0 vs. 38.2 on CDR-QA; 66.5 vs. 10.8 on DocRED-QA) <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. Noisy or hallucinated relations produced by LLM-ICL undermine both answer and evidence recall, whereas precise triple extraction substantially improves downstream QA <a href="http://127.0.0.1:8765/app/#card-E1" class="citation-pill" onclick="highlightEvidence('E1'); return false;">E1</a>. ## Community Clustering Granularity - <strong>Clustering Strategies</strong>: Three community clustering methods were evaluated: (1) <strong>Hierarchical Leiden</strong> (a global modularity-based coarse-grained method), (2) <strong>Neighborhood Aggregation</strong> (a localized method forming communities from a node and its immediate neighbors), and (3) <strong>Triple-Level Factorization</strong> (an edge-centric method treating each triple independently) <a href="http://127.0.0.1:8765/app/#card-E1" class="citation-pill" onclick="highlightEvidence('E1'); return false;">E1</a>. - <strong>Optimal Granularity</strong>: <strong>Neighborhood Aggregation</strong> consistently outperforms both Hierarchical Leiden and Triple-Level Factorization across datasets, achieving the highest Answer Recall and Evidence Recall@10 <a href="http://127.0.0.1:8765/app/#card-E1" class="citation-pill" onclick="highlightEvidence('E1'); return false;">E1</a> <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. - <strong>Community Metrics</strong>: On the DocRED-QA dataset, Neighborhood Aggregation forms 17,859 communities with an average size of 3.7, compared to Hierarchical Leiden's 3,099 communities (avg size 13.7) and Triple-Level Factorization's 29,205 communities (avg size 2.0) <a href="http://127.0.0.1:8765/app/#card-E5" class="citation-pill" onclick="highlightEvidence('E5'); return false;">E5</a>. ## Report Generation and Scalability - <strong>Template-Based Generation</strong>: For structured retrieval and factoid QA, template-based report generation offers a substantially more efficient and scalable alternative to LLM-based generation, requiring orders of magnitude less processing time <a href="http://127.0.0.1:8765/app/#card-E2" class="citation-pill" onclick="highlightEvidence('E2'); return false;">E2</a>. <span class="page-pill">Page 1</span> <span class="page-pill">Page 9</span> <span class="page-pill">Page 10</span></h3></div>
+            <div id="answerFiguresBox" style="display:none; margin-bottom:16px;"></div>
+            <div id="confidenceBox" style="margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="badge badge-success">CONFIDENCE: 84%</span>
+              <div style="flex:1; min-width:120px; max-width:200px; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                <div style="width:84%; height:100%; background:linear-gradient(90deg, #10b981, #34d399); border-radius:3px; transition:width 0.6s ease;"></div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--accent);">✓ Strongly grounded across 4 evidence sources</span>
+            </div></div>
+          </div>
+
+          <!-- Tab 2: Evidences Content -->
+          <div id="tabContentEvidence" class="tab-pane">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:0.85rem; color:var(--text-muted);">Extracted text chunks &amp; multimodal figure grounding:</span>
+              <button class="btn-danger" style="background:rgba(255,255,255,0.08); color:var(--text-muted); border:1px solid rgba(255,255,255,0.15);" onclick="switchTab('answer')">✕ Return to Answer</button>
+            </div>
+            <div id="evidenceList">
+            <div id="card-E1" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[E1] Page 9</strong> — <span style="color:#818cf8;">default-tacl-paper-p9-c33</span></span>
+                <span class="badge badge-info">Score: 43%</span>
+              </div>
+              <div style="line-height:1.6; color:#cbd5e1; font-size:0.86rem; max-height:200px; overflow-y:auto; padding-right:8px;">that the quality of extracted triples critically determines Graph- RAG performance. Even when the source corpus is identical, differences in knowledge graph qual- ity can lead to significant variation in GraphRAG’s final performance. Moreover, not only broad coverage but also precision in triple extrac- tion is important. Noisy or hallucinated relations (common in LLM-ICL) can undermine both answer and evidence recall, while precise extraction substantially improves downstream QA. Results of the error analysis of the LLM-ICL strategy are also provided in Appendix B.1. 5.3 What Is the Optimal Granularity for Community Clustering? To evaluate how the granularity of knowledge graph partitioning affects QA performance, we compare three clustering strategies: (1) Hierarchi- cal Leiden, a global modularity-based method that produces coarse-grained clusters; (2) Neighbor- hood Aggregation, a localized method that forms communities from each node and its immediate neighbors; and (3) Triple-Level Factorization, an edge-centric method that treats each triple as an independent community. As shown in Table 4, Neighborhood Aggrega- tion consistently outperformed both Hierarchical Leiden and Triple-Level Factorization, yielding the highest Answer Recall and Evidence Recall@10 across datasets and</div>
+              
+            </div>
+          
+            <div id="card-E2" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[E2] Page 10</strong> — <span style="color:#818cf8;">default-tacl-paper-p10-c38</span></span>
+                <span class="badge badge-warning">Score: 32%</span>
+              </div>
+              <div style="line-height:1.6; color:#cbd5e1; font-size:0.86rem; max-height:200px; overflow-y:auto; padding-right:8px;">In addition, Template-based genera- tion offers a more efficient and scalable solution for structured retrieval and factoid QA ,a si t requires orders of magnitude less processing time compared to LLM-based generation. Results of the analysis of LLM-based report generation variations are shown in Appendix B.3. 5.5 Ablation Study While the previous sections analyzed each mod- ule of GraphRAG in isolation, we now turn to 636</div>
+              
+            </div>
+          
+            <div id="card-E3" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[E3] Page 1</strong> — <span style="color:#818cf8;">default-tacl-paper-p1-c2</span></span>
+                <span class="badge badge-warning">Score: 32%</span>
+              </div>
+              <div style="line-height:1.6; color:#cbd5e1; font-size:0.86rem; max-height:200px; overflow-y:auto; padding-right:8px;">Despite its conceptual appeal, the internal design space of GraphRAG remains under-explored. While prior work (Edge et al., 2024) has demonstrated its utility in tasks such as corpus summarization, its applicability to tasks requiring factual specificity and multi-hop reasoning has not been fully examined. In particular, it is unclear which components of GraphRAG are essential and how their design affects overall performance. To address this gap, we analyze GraphRAG in a modular manner, examining how different design settings influence its performance on factoid question answering in knowledge-intensive tasks. Rather than asking simply whether graph-based retrieval improves QA, we aim to understand when it helps and which components are essential to its effectiveness. Specifically, we investigate the following questions: (1) How much does the quality of triple extraction influence down- stream QA accuracy? (2) What is the optimal granularity for partitioning a knowledge graph into meaningful units? (3) Is it necessary to use large language models for report genera- tion, or can simpler alternatives suffice? To this end, we systematically vary the implementation of each core module in the GraphRAG pipeline,</div>
+              
+            </div>
+          
+            <div id="card-E4" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[E4] Page 9</strong> — <span style="color:#818cf8;">default-tacl-paper-p9-c32</span></span>
+                <span class="badge badge-warning">Score: 31%</span>
+              </div>
+              <div style="line-height:1.6; color:#cbd5e1; font-size:0.86rem; max-height:200px; overflow-y:auto; padding-right:8px;">DocRED-QA Hierarchical Leiden 18.3 18.2 14.5 45.1 33.0 5.6 3,099 13.7 Neighborhood Aggregation 26.5 25.1 19.7 74.3 56.4 10.4 17,859 3.7 Triple-Level Factorization 22.4 20.4 19.7 54.8 39.9 7.7 29,205 2.0 Table 4: Comparison of community clustering strategies on CDR-QA and DocRED-QA (averaged over the three question types). Columns under ‘‘Answer Recall’’ and ‘‘Evidence Recall@10’’ correspond to triple extraction methods used to construct the input graph. We also report community statistics (number of communities and their average size) for the manually constructed graph. uses in-context learning with GPT-4o-mini to per- form triple extraction without additional training. Other modules are fixed to their default settings (Hierarchical Leiden for community clustering, LLM-based report generation). As shown in Table 3, manually annotated triples unsurprisingly achieved the best results, establishing an upper bound. Among automatic methods, SLM-SFT consistently outperformed LLM-ICL, with gains of +2.9 Answer Recall and +6.1 Evidence Recall@10 on CDR-QA, and +3.7 Answer Recall and +27.4 Evidence Recall@10 on DocRED-QA. This advantage is largely explained by higher DocRE precision (66.0 vs. 38.2 on CDR, 66.5 vs. 10.8 on DocRED). These results indicate</div>
+              
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+
+    function switchTab(tabName) {
+      const btnAnswer = document.getElementById('tabBtnAnswer');
+      const btnEvidence = document.getElementById('tabBtnEvidence');
+      const paneAnswer = document.getElementById('tabContentAnswer');
+      const paneEvidence = document.getElementById('tabContentEvidence');
+
+      if (tabName === 'evidence') {
+        btnEvidence.classList.add('active');
+        btnAnswer.classList.remove('active');
+        paneEvidence.classList.add('active');
+        paneAnswer.classList.remove('active');
+      } else {
+        btnAnswer.classList.add('active');
+        btnEvidence.classList.remove('active');
+        paneAnswer.classList.add('active');
+        paneEvidence.classList.remove('active');
+      }
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_BASE}/graph/stats`);
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('statEntities').textContent = data.entities || 0;
+          document.getElementById('statEdges').textContent = data.edges || 0;
+          document.getElementById('statChunks').textContent = data.chunks || 0;
+        }
+      } catch (e) {}
+    }
+
+    async function loadDocuments() {
+      try {
+        const res = await fetch(`${API_BASE}/documents`);
+        if (res.ok) {
+          const docs = await res.json();
+          const listEl = document.getElementById('docList');
+          const btnClearAll = document.getElementById('btnClearAll');
+
+          if (docs.length === 0) {
+            listEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No documents uploaded yet.</p>';
+            btnClearAll.style.display = 'none';
+          } else {
+            btnClearAll.style.display = 'inline-block';
+            listEl.innerHTML = docs.map(d => `
+              <div class="doc-item">
+                <div class="doc-info">
+                  <span>📄 <strong>${d.filename}</strong></span>
+                  <span class="badge badge-info">${d.pages} p / ${d.chunks} c</span>
+                </div>
+                <button class="btn-danger" onclick="deleteDocument('${d.document_id}')">Remove</button>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function deleteDocument(docId) {
+      if (!confirm('Are you sure you want to remove this document?')) return;
+      try {
+        const res = await fetch(`${API_BASE}/documents/${docId}`, { method: 'DELETE' });
+        if (res.ok) {
+          loadDocuments();
+          loadStats();
+          document.getElementById('uploadStatus').textContent = 'Document removed.';
+        }
+      } catch (e) {}
+    }
+
+    async function clearAllDocuments() {
+      if (!confirm('Are you sure you want to remove ALL uploaded documents?')) return;
+      try {
+        const res = await fetch(`${API_BASE}/documents`, { method: 'DELETE' });
+        if (res.ok) {
+          loadDocuments();
+          loadStats();
+          document.getElementById('uploadStatus').textContent = 'All documents cleared.';
+          document.getElementById('answerBox').textContent = 'Upload a document to begin questioning.';
+          document.getElementById('evidenceList').innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">Evidence items will appear here.</p>';
+          document.getElementById('confidenceBox').innerHTML = '';
+          document.getElementById('evidenceCountBadge').textContent = '0';
+          switchTab('answer');
+        }
+      } catch (e) {}
+    }
+
+    async function uploadFile() {
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('uploadStatus');
+      statusEl.textContent = 'Uploading and processing document...';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch(`${API_BASE}/documents`, { method: 'POST', body: formData });
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.textContent = `Successfully indexed "${data.filename}" (${data.pages} pages, ${data.chunks} chunks).`;
+          fileInput.value = '';
+          loadDocuments();
+          loadStats();
+        } else {
+          statusEl.textContent = `Upload failed: ${data.detail}`;
+        }
+      } catch (e) {
+        statusEl.textContent = `Upload error: ${e.message}`;
+      }
+    }
+
+    async function askQuestion() {
+      const q = document.getElementById('questionInput').value.trim();
+      if (!q) return;
+
+      const topK = parseInt(document.getElementById('topK').value);
+      const answerBox = document.getElementById('answerBox');
+      const evidenceList = document.getElementById('evidenceList');
+      const confidenceBox = document.getElementById('confidenceBox');
+      const modeBadge = document.getElementById('modeBadge');
+
+      answerBox.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><div style="width:18px;height:18px;border:2px solid var(--primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;"></div> Retrieving evidence &amp; generating grounded answer...</div>';
+      evidenceList.innerHTML = '';
+      confidenceBox.innerHTML = '';
+      document.getElementById('evidenceCountBadge').textContent = '0';
+      switchTab('answer');
+      modeBadge.textContent = 'SEARCHING';
+      modeBadge.className = 'badge badge-info';
+
+      try {
+        const res = await fetch(`${API_BASE}/query`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ question: q, top_k: topK, min_confidence: 0.0 })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          answerBox.textContent = `Error: ${data.detail}`;
+          modeBadge.textContent = 'ERROR';
+          modeBadge.className = 'badge badge-danger';
+          return;
+        }
+
+        function renderFormattedText(text) {
+          if (!text) return "";
+
+          // Pre-process: unpack grouped citations ['E1', 'E3'] → [E1] [E3]
+          text = text.replace(/\[\s*['"]?E\d+['"]?(?:\s*,\s*['"]?E\d+['"]?)*\s*\]/g, (match) => {
+            const ids = match.match(/E\d+/g);
+            return ids ? ids.map(id => `[${id}]`).join(' ') : match;
+          });
+          // Also catch (E1, E2) and {E1, E2}
+          text = text.replace(/[({]\s*['"]?E\d+['"]?(?:\s*,\s*['"]?E\d+['"]?)*\s*[)}]/g, (match) => {
+            const ids = match.match(/E\d+/g);
+            return ids ? ids.map(id => `[${id}]`).join(' ') : match;
+          });
+
+          let lines = text.split('\n');
+          let html = '';
+          let inUL = false;
+          let inOL = false;
+
+          for (let i = 0; i < lines.length; i++) {
+            let trimmed = lines[i].trim();
+
+            // Close open lists if not a list item
+            if (inUL && !trimmed.startsWith('- ') && !trimmed.startsWith('* ')) {
+              html += '</ul>';
+              inUL = false;
+            }
+            if (inOL && !/^\d+[\.\)]\s+/.test(trimmed)) {
+              html += '</ol>';
+              inOL = false;
+            }
+
+            // Empty line
+            if (!trimmed) continue;
+
+            // Headers
+            if (trimmed.startsWith('### ')) {
+              html += `<h4>${applyInline(trimmed.substring(4))}</h4>`;
+              continue;
+            }
+            if (trimmed.startsWith('## ')) {
+              html += `<h3>${applyInline(trimmed.substring(3))}</h3>`;
+              continue;
+            }
+            if (trimmed.startsWith('# ')) {
+              html += `<h3>${applyInline(trimmed.substring(2))}</h3>`;
+              continue;
+            }
+
+            // Unordered list
+            if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+              let itemText = trimmed.replace(/^[-*]\s+/, '');
+              if (!inUL) { html += '<ul>'; inUL = true; }
+              html += `<li>${applyInline(itemText)}</li>`;
+              continue;
+            }
+
+            // Ordered list
+            if (/^\d+[\.\)]\s+/.test(trimmed)) {
+              let itemText = trimmed.replace(/^\d+[\.\)]\s+/, '');
+              if (!inOL) { html += '<ol>'; inOL = true; }
+              html += `<li>${applyInline(itemText)}</li>`;
+              continue;
+            }
+
+            // Regular paragraph
+            html += `<p>${applyInline(trimmed)}</p>`;
+          }
+
+          // Close any open lists
+          if (inUL) html += '</ul>';
+          if (inOL) html += '</ol>';
+
+          // Convert [E1] → citation pills, [page 3] → page pills
+          html = html.replace(/\[(E\d+)\]/g, '<a href="#card-$1" class="citation-pill" onclick="highlightEvidence(\'$1\'); return false;">$1</a>');
+          html = html.replace(/\[page\s+(\d+)\]/gi, '<span class="page-pill">Page $1</span>');
+
+          return html;
+        }
+
+        function applyInline(text) {
+          // Bold: **text**
+          text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+          // Italic: *text* (but not inside bold)
+          text = text.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+          // Inline code: `text`
+          text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+          return text;
+        }
+
+        answerBox.innerHTML = renderFormattedText(data.answer);
+        
+        // Format retrieval mode nicely
+        const modeLabels = {
+          'semantic_graph_hybrid_llm': '🔗 Semantic + Graph + LLM',
+          'graph_only': '🕸️ Graph Retrieval',
+          'adaptive_vector': '📊 Adaptive Vector',
+          'none': '—'
+        };
+        modeBadge.textContent = modeLabels[data.retrieval_mode] || data.retrieval_mode.replace(/_/g, ' ').toUpperCase();
+        modeBadge.className = 'badge badge-success';
+
+        // Populate Grounded Diagram Gallery right under the answer
+        const figureEvidences = (data.evidences || []).filter(e => e.image_url);
+        const figBox = document.getElementById('answerFiguresBox');
+        if (figureEvidences.length > 0) {
+          figBox.style.display = 'block';
+          figBox.innerHTML = `
+            <div class="diagram-gallery">
+              <div class="diagram-gallery-title">
+                <span>📐 Referenced Document Architecture & Methodology Diagrams (${figureEvidences.length})</span>
+              </div>
+              <div class="diagram-grid">
+                ${figureEvidences.map(fe => `
+                  <div class="diagram-card">
+                    <img src="${fe.image_url}" alt="Diagram" class="diagram-img" onclick="window.open('${fe.image_url}', '_blank')">
+                    <div class="diagram-caption">
+                      <div style="font-weight:600; color:#cbd5e1; margin-bottom:4px;">
+                        <a href="#card-${fe.evidence_id}" class="citation-pill" onclick="highlightEvidence('${fe.evidence_id}'); return false;">${fe.evidence_id}</a>
+                        Page ${fe.page}
+                      </div>
+                      <div style="font-size:0.75rem; color:#94a3b8; max-height:55px; overflow:hidden; text-overflow:ellipsis;">${fe.text.split('\n')[0].replace(/\[Figure[^\]]*\]/, '').trim()}</div>
+                      <a href="${fe.image_url}" target="_blank" style="display:inline-block; margin-top:6px; font-size:0.72rem; color:#818cf8; text-decoration:none;">View Full High-Res Diagram ↗</a>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          figBox.style.display = 'none';
+          figBox.innerHTML = '';
+        }
+
+        if (data.status === 'insufficient_evidence') {
+          confidenceBox.innerHTML = '<span class="badge badge-danger">INSUFFICIENT EVIDENCE</span>';
+        } else if (data.confidence >= 0.70) {
+          const pct = Math.round(data.confidence * 100);
+          confidenceBox.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="badge badge-success">CONFIDENCE: ${pct}%</span>
+              <div style="flex:1; min-width:120px; max-width:200px; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #10b981, #34d399); border-radius:3px; transition:width 0.6s ease;"></div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--accent);">✓ Strongly grounded across ${data.evidences.length} evidence sources</span>
+            </div>`;
+        } else if (data.confidence >= 0.50) {
+          const pct = Math.round(data.confidence * 100);
+          confidenceBox.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="badge badge-info">CONFIDENCE: ${pct}%</span>
+              <div style="flex:1; min-width:120px; max-width:200px; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #6366f1, #818cf8); border-radius:3px; transition:width 0.6s ease;"></div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--text-muted);">Grounded evidence retrieved from document sections</span>
+            </div>`;
+        } else {
+          const pct = Math.round(data.confidence * 100);
+          confidenceBox.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <span class="badge badge-warning">CONFIDENCE: ${pct}%</span>
+              <div style="flex:1; min-width:120px; max-width:200px; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #f59e0b, #fbbf24); border-radius:3px; transition:width 0.6s ease;"></div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--warning);">Low textual overlap — verify with evidence</span>
+            </div>`;
+        }
+
+        if (data.evidences && data.evidences.length > 0) {
+          document.getElementById('evidenceCountBadge').textContent = data.evidences.length;
+          evidenceList.innerHTML = data.evidences.map((e, idx) => `
+            <div id="card-${e.evidence_id}" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[${e.evidence_id}] Page ${e.page}</strong> — <span style="color:#818cf8;">${e.chunk_id}</span></span>
+                <span class="badge ${e.score >= 0.7 ? 'badge-success' : e.score >= 0.4 ? 'badge-info' : 'badge-warning'}">Score: ${(e.score * 100).toFixed(0)}%</span>
+              </div>
+              <div style="line-height:1.6; color:#cbd5e1; font-size:0.86rem; max-height:200px; overflow-y:auto; padding-right:8px;">${e.text.replace(/\n/g, '<br>')}</div>
+              ${e.image_url ? `
+                <div style="margin-top:12px; padding:12px; background:rgba(15,23,42,0.85); border-radius:10px; border:1px solid rgba(16,185,129,0.4);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span class="badge badge-success" style="font-size:0.72rem;">🖼️ Multimodal Figure Grounding (Page ${e.page})</span>
+                    <a href="${e.image_url}" target="_blank" style="font-size:0.75rem; color:#818cf8; text-decoration:none; display:flex; align-items:center; gap:4px;">Open Full Size ↗</a>
+                  </div>
+                  <img src="${e.image_url}" alt="Figure Evidence" style="max-width:100%; max-height:300px; border-radius:8px; object-fit:contain; display:block; margin:0 auto; cursor:pointer; background:rgba(255,255,255,0.03);" onclick="window.open('${e.image_url}', '_blank')">
+                </div>
+              ` : ''}
+            </div>
+          `).join('');
+        } else {
+          evidenceList.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No evidence items returned.</p>';
+        }
+
+      } catch (e) {
+        answerBox.textContent = `Network error: ${e.message}`;
+      }
+    }
+
+    function highlightEvidence(evId) {
+      const card = document.getElementById(`card-${evId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('evidence-highlight');
+        setTimeout(() => card.classList.remove('evidence-highlight'), 2200);
+      }
+    }
+
+    loadDocuments();
+    loadStats();
+  </script>
+
+
+</body></html>

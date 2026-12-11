@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q01",
+    "type": "Abstract or overview",
+    "question": "What is the main summary and overview of the document?",
+    "expected_terms": ["GraphRAG", "retrieval", "document"]
+  },
+  {
+    "id": "Q02",
+    "type": "Main purpose",
+    "question": "What is the main contribution and purpose of this study?",
+    "expected_terms": ["contribution", "analysis", "GraphRAG"]
+  },
+  {
+    "id": "Q03",
+    "type": "Definition",
+    "question": "What is GraphRAG and how is it defined?",
+    "expected_terms": ["GraphRAG", "graph", "retrieval"]
+  },
+  {
+    "id": "Q04",
+    "type": "Method or procedure",
+    "question": "What methodology and steps are used for triple extraction?",
+    "expected_terms": ["triple", "extraction", "method"]
+  },
+  {
+    "id": "Q05",
+    "type": "Key entities",
+    "question": "What key datasets and benchmarks are mentioned?",
+    "expected_terms": ["CDR-QA", "DocRED-QA"]
+  },
+  {
+    "id": "Q06",
+    "type": "Important relationships",
+    "question": "What is the relationship between community clustering and retrieval performance?",
+    "expected_terms": ["community", "clustering", "retrieval"]
+  },
+  {
+    "id": "Q07",
+    "type": "Numerical value",
+    "question": "What is the reported answer recall or performance percentage score?",
+    "expected_terms": ["percent", "recall", "score"]
+  },
+  {
+    "id": "Q08",
+    "type": "Table lookup",
+    "question": "What results and metrics are shown in the main tables?",
+    "expected_terms": ["table", "results", "performance"]
+  },
+  {
+    "id": "Q09",
+    "type": "Figure explanation",
+    "question": "How do figures illustrate the pipeline or framework architecture?",
+    "expected_terms": ["figure", "framework", "pipeline"]
+  },
+  {
+    "id": "Q10",
+    "type": "Comparison",
+    "question": "How does vector RAG compare with GraphRAG hybrid retrieval?",
+    "expected_terms": ["vector", "RAG", "GraphRAG", "compare"]
+  },
+  {
+    "id": "Q11",
+    "type": "Cause and effect",
+    "question": "How does triple extraction affect GraphRAG performance?",
+    "expected_terms": ["triple", "extraction", "performance"]
+  },
+  {
+    "id": "Q12",
+    "type": "Multi-hop reasoning",
+    "question": "What does multi-hop reasoning require across entity graph nodes?",
+    "expected_terms": ["multi-hop", "reasoning", "graph"]
+  },
+  {
+    "id": "Q13",
+    "type": "Timeline",
+    "question": "What sequence or order of processing steps are followed?",
+    "expected_terms": ["sequence", "steps", "process"]
+  },
+  {
+    "id": "Q14",
+    "type": "Requirements",
+    "question": "What are the computational or indexing requirements for GraphRAG?",
+    "expected_terms": ["indexing", "cost", "requirements"]
+  },
+  {
+    "id": "Q15",
+    "type": "Limitations",
+    "question": "What are the key limitations or trade-offs of the approach?",
+    "expected_terms": ["limitations", "cost", "trade-offs"]
+  },
+  {
+    "id": "Q16",
+    "type": "Conclusion",
+    "question": "What are the final conclusions and findings of the research paper?",
+    "expected_terms": ["conclusion", "findings", "summary"]
+  },
+  {
+    "id": "Q17",
+    "type": "Specific page lookup",
+    "question": "Where in the document is the methodology described on page 3?",
+    "expected_terms": ["methodology", "methods"]
+  },
+  {
+    "id": "Q18",
+    "type": "Question with insufficient evidence",
+    "question": "What is the price of quantum computing hardware in 2030 according to the document?",
+    "expected_terms": ["INSUFFICIENT_EVIDENCE"]
+  },
+  {
+    "id": "Q19",
+    "type": "Question using different wording",
+    "question": "In what ways do entity knowledge graphs assist long-document question answering?",
+    "expected_terms": ["knowledge", "graph", "question", "answering"]
+  },
+  {
+    "id": "Q20",
+    "type": "Question unrelated to the document",
+    "question": "How do you cook a Italian carbonara pasta with eggs and guanciale?",
+    "expected_terms": ["INSUFFICIENT_EVIDENCE"]
+  }
+]

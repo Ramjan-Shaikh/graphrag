@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improved Multimodal GraphRAG — Clean Research &amp; QA Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-gradient: radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.11) 0%, transparent 45%),
+                     radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                     #090d16;
+      --card-bg: rgba(17, 24, 39, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(99, 102, 241, 0.35);
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --accent: #10b981;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; }
+
+    /* Top Institutional Bar */
+    .top-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+      backdrop-filter: blur(8px);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-tags { display: flex; align-items: center; gap: 10px; color: var(--text-muted); flex-wrap: wrap; }
+
+    .meta-tag-pill {
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .live-status { display: flex; align-items: center; gap: 8px; color: #34d399; font-weight: 600; font-size: 0.75rem; }
+
+    .status-dot {
+      width: 8px; height: 8px; background: #10b981; border-radius: 50%;
+      box-shadow: 0 0 10px #10b981; animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+
+    /* Header + Top-Level Workspace Navigation */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .header-text h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 75%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+
+    .header-text p { color: var(--text-muted); font-size: 0.9rem; max-width: 650px; }
+
+    .workspace-nav {
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      flex-wrap: wrap;
+    }
+
+    .ws-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .ws-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.05); }
+
+    .ws-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(79, 70, 229, 0.25));
+      border-color: rgba(99, 102, 241, 0.55);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.22);
+    }
+
+    .workspace-view { display: none; }
+    .workspace-view.active { display: block; animation: fadeSlide 0.2s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Grid & Cards */
+    .grid { display: grid; grid-template-columns: 350px 1fr; gap: 22px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .card:hover { border-color: var(--card-hover-border); }
+
+    .card h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e2e8f0;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(99, 102, 241, 0.35);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .dropzone:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.08); }
+    input[type=file] { display: none; }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: var(--danger); color: #ffffff; }
+
+    /* Badges & Stats */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; font-size: 0.7rem; font-weight: 700;
+      border-radius: 8px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .badge-success { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-warning { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-info { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.35); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 6px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.2rem; font-weight: 800; color: var(--accent); font-family: var(--font-mono); }
+    .stat-lbl { font-size: 0.66rem; color: var(--text-dim); font-weight: 700; text-transform: uppercase; margin-top: 3px; }
+
+    /* Documents */
+    .doc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 10px;
+      margin-bottom: 8px; font-size: 0.84rem;
+    }
+    .doc-info { display: flex; align-items: center; gap: 8px; overflow: hidden; }
+    .doc-name { font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 165px; }
+
+    /* QA Input & Prompt Chips */
+    .prompt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .prompt-chip {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cbd5e1; padding: 5px 11px; border-radius: 20px; font-size: 0.75rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .prompt-chip:hover { background: rgba(99, 102, 241, 0.22); border-color: rgba(99, 102, 241, 0.45); color: #ffffff; }
+
+    .input-group { display: flex; gap: 10px; margin-bottom: 12px; }
+    .input-wrapper { position: relative; flex: 1; }
+    .input-wrapper input[type=text] {
+      width: 100%; padding: 12px 44px 12px 15px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: rgba(15, 23, 42, 0.85);
+      color: var(--text); font-size: 0.94rem; font-family: inherit;
+    }
+    .input-wrapper input[type=text]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .input-shortcut {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 0.66rem; color: var(--text-dim); background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono);
+    }
+
+    /* Sub-tabs inside QA (Only Answer + Evidences) */
+    .tabs-nav {
+      display: flex; gap: 6px; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.65); padding: 5px; border-radius: 12px; border: 1px solid var(--card-border);
+    }
+    .tab-btn {
+      flex: 1; background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 9px 14px; font-size: 0.86rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active { color: #ffffff; background: rgba(99, 102, 241, 0.26); border-color: rgba(99, 102, 241, 0.5); }
+    .tab-badge { background: rgba(99, 102, 241, 0.35); color: #c4b5fd; padding: 1px 7px; font-size: 0.72rem; font-weight: 700; border-radius: 10px; }
+    .tab-btn.active .tab-badge { background: var(--primary); color: #ffffff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Answer Box */
+    .answer-box {
+      background: #ffffff; color: #0f172a; border-radius: 14px; padding: 22px;
+      margin-bottom: 16px; font-size: 0.96rem; line-height: 1.68;
+      border-left: 5px solid var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .answer-box h3, .answer-box h4 { color: #0f172a; margin: 14px 0 6px; font-size: 1.1rem; font-weight: 700; }
+    .answer-box h3 { border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+    .answer-box p { margin-bottom: 10px; color: #1e293b; }
+    .answer-box ul, .answer-box ol { margin: 6px 0 12px 22px; color: #1e293b; }
+    .answer-box li { margin-bottom: 5px; }
+    .answer-box .citation-pill {
+      background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc;
+      font-weight: 700; padding: 1px 6px; border-radius: 5px; text-decoration: none;
+      font-size: 0.78rem; font-family: var(--font-mono); cursor: pointer;
+    }
+    .answer-box .page-pill {
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      font-weight: 700; padding: 1px 6px; border-radius: 5px; font-size: 0.78rem;
+    }
+    .answer-box.theme-black { background: #000000 !important; color: #ffffff !important; border: 1px solid #27272a; }
+    .answer-box.theme-black h3, .answer-box.theme-black h4 { color: #ffffff !important; border-bottom-color: #27272a !important; }
+    .answer-box.theme-black p, .answer-box.theme-black li { color: #f4f4f5 !important; }
+    .answer-box.theme-black .citation-pill { background: rgba(99,102,241,0.25) !important; color: #a5b4fc !important; }
+
+    /* Evidence & Diagrams */
+    .evidence-card {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 15px; margin-bottom: 12px; font-size: 0.86rem;
+    }
+    .evidence-header { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--text-muted); font-size: 0.8rem; }
+    .evidence-highlight { border-color: var(--primary) !important; box-shadow: 0 0 18px rgba(99,102,241,0.5); }
+
+    .diagram-gallery {
+      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 14px; padding: 16px; margin: 14px 0;
+    }
+    .diagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .diagram-card {
+      background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s ease;
+    }
+    .diagram-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .diagram-img { max-width: 100%; max-height: 190px; object-fit: contain; border-radius: 6px; background: #ffffff; padding: 4px; }
+
+    /* Lightbox */
+    .lightbox-modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; padding: 24px;
+    }
+    .lightbox-modal.active { display: flex; }
+    .lightbox-content {
+      max-width: 90vw; max-height: 90vh; background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(99,102,241,0.45); border-radius: 16px; padding: 20px; position: relative; text-align: center;
+    }
+    .lightbox-img { max-width: 85vw; max-height: 74vh; object-fit: contain; border-radius: 8px; background: #ffffff; padding: 10px; }
+    .lightbox-close {
+      position: absolute; top: 12px; right: 14px; background: rgba(255,255,255,0.1); border: none;
+      color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    }
+    .lightbox-close:hover { background: var(--danger); }
+
+    /* Paper Authors Grid */
+    .authors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin: 14px 0; }
+    .author-card {
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 12px; text-align: center;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Top Institutional Bar -->
+    <div class="top-meta-bar">
+      <div class="meta-tags">
+        <span class="meta-tag-pill">🏛️ VIT Pune</span>
+        <span style="color:#cbd5e1; font-weight:600;">Dept. of CSE (AI &amp; ML)</span>
+        <span>•</span>
+        <span>TY EDI Major Project (Group 4)</span>
+        <span>•</span>
+        <span>Guide: <strong>Prof. Madhuri Barhate</strong></span>
+      </div>
+      <div class="live-status">
+        <div class="status-dot"></div>
+        <span>GraphRAG Engine Online</span>
+      </div>
+    </div>
+
+    <!-- Clean Dashboard Header + Separated Workspace Switcher -->
+    <div class="dashboard-header">
+      <div class="header-text">
+        <h1>Improved Multimodal GraphRAG</h1>
+        <p>Long-Document Question Answering &amp; Multi-Domain Benchmark Suite</p>
+      </div>
+      <div class="workspace-nav">
+        <button id="wsBtnQA" class="ws-btn active" onclick="switchWorkspace('qa')">🔍 Document QA</button>
+        <button id="wsBtnBenchmark" class="ws-btn" onclick="switchWorkspace('benchmark')">📊 Benchmark Suite (105)</button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: CLEAN DOCUMENT QA WORKSPACE ==================== -->
+    <div id="viewQA" class="workspace-view active">
+      <div class="grid">
+        <!-- Left Sidebar -->
+        <div>
+          <div class="card">
+            <h2><span>📁 Document Ingestion</span></h2>
+            <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+              <div style="font-size:1.8rem; margin-bottom:6px;">📄</div>
+              <p style="font-weight:600; color:#e2e8f0; font-size:0.9rem;">Click to upload PDF or drag &amp; drop</p>
+              <p style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">Research papers, manuals, contracts &amp; reports</p>
+            </div>
+            <input type="file" id="fileInput" accept="application/pdf" onchange="uploadFile()">
+            <p id="uploadStatus" style="margin-top:10px; font-size:0.8rem; color:var(--text-muted);"></p>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>📚 Indexed Documents</span>
+              <button id="btnClearAll" class="btn-danger" style="display:none;" onclick="clearAllDocuments()">Clear All</button>
+            </h2>
+            <div id="docList"><p style="color:var(--text-muted); font-size:0.85rem;">No documents uploaded yet.</p></div>
+          </div>
+
+          <div class="card">
+            <h2><span>🕸️ Knowledge Graph Stats</span></h2>
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-val" id="statEntities">0</div><div class="stat-lbl">ENTITIES</div></div>
+              <div class="stat-box"><div class="stat-val" id="statEdges">0</div><div class="stat-lbl">RELATIONS</div></div>
+              <div class="stat-box"><div class="stat-val" id="statChunks">0</div><div class="stat-lbl">CHUNKS</div></div>
+              <div class="stat-box"><div class="stat-val" id="statCommunities">0</div><div class="stat-lbl">CLUSTERS</div></div>
+            </div>
+            <div id="communityContainer" style="margin-top:14px; display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:0.75rem; font-weight:700; color:#a5b4fc; text-transform:uppercase;">🌐 Louvain Clusters</span>
+                <span id="commCountBadge" class="badge badge-info" style="font-size:0.68rem;">0 Clusters</span>
+              </div>
+              <div id="communityList" style="max-height:155px; overflow-y:auto; padding-right:4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right QA Panel (Only Answer & Evidences!) -->
+        <div>
+          <div class="card">
+            <h2>
+              <span>❓ Document Question Answering</span>
+              <span id="modeBadge" class="badge badge-info">READY</span>
+            </h2>
+
+            <div class="prompt-chips">
+              <span class="prompt-chip" onclick="setPrompt('What is the main proposed architecture in this document?')">🏗️ Proposed Architecture</span>
+              <span class="prompt-chip" onclick="setPrompt('Explain Figure 1 and the 7-stage pipeline')">📐 Figure 1 &amp; Pipeline</span>
+              <span class="prompt-chip" onclick="setPrompt('How does Louvain hierarchical community clustering work?')">🕸️ Louvain Clustering</span>
+              <span class="prompt-chip" onclick="setPrompt('Summarize the core experimental findings')">📑 Summarize Findings</span>
+            </div>
+
+            <div class="input-group">
+              <div class="input-wrapper">
+                <input type="text" id="questionInput" placeholder="Ask a question, query diagram relationships, or request synthesis..." onkeydown="if(event.key==='Enter') askQuestion()">
+                <span class="input-shortcut">Enter ↵</span>
+              </div>
+              <button class="btn" onclick="askQuestion()">Ask Question</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <label style="font-size:0.82rem; color:var(--text-muted); display:inline-flex; align-items:center;">
+                Top-K Evidence: <strong id="topKVal" style="color:#fff; margin:0 6px;">5</strong>
+                <input type="range" id="topK" min="1" max="10" value="5" oninput="document.getElementById('topKVal').textContent=this.value" style="width:90px; accent-color:var(--primary);">
+              </label>
+            </div>
+
+            <div class="tabs-nav">
+              <button id="tabBtnAnswer" class="tab-btn active" onclick="switchQATab('answer')">💡 Grounded Answer</button>
+              <button id="tabBtnEvidence" class="tab-btn" onclick="switchQATab('evidence')">
+                📑 Retrieved Evidences <span id="evidenceCountBadge" class="tab-badge">0</span>
+              </button>
+            </div>
+
+            <!-- QA Tab 1: Grounded Answer -->
+            <div id="tabContentAnswer" class="tab-pane active">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Synthesized Response</span>
+                <button id="themeToggleBtn" class="btn-ghost" onclick="toggleAnswerTheme()">🌓 Switch to Deep Black</button>
+              </div>
+              <div id="answerBox" class="answer-box">Upload a PDF or click any prompt chip above to generate an evidence-grounded answer.</div>
+              <div id="answerFiguresBox" style="display:none; margin-bottom:14px;"></div>
+              <div id="confidenceBox"></div>
+            </div>
+
+            <!-- QA Tab 2: Evidences -->
+            <div id="tabContentEvidence" class="tab-pane">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Ranked Multimodal Evidence</span>
+                <button class="btn-ghost" onclick="switchQATab('answer')">✕ Return to Answer</button>
+              </div>
+              <div id="evidenceList"><p style="color:var(--text-muted); font-size:0.85rem;">Evidence items will appear here after querying.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: DEDICATED BENCHMARK SUITE ==================== -->
+    <div id="viewBenchmark" class="workspace-view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+          <div>
+            <h2 style="margin-bottom:4px;">📊 Multi-Domain Empirical Benchmark (105 Human-Verified Cases)</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Evaluated across Medical &amp; Biomedical (30), Financial (25), Legal (25), and AI &amp; CS Research (25).</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-ghost" onclick="copyLatexTable()">📋 Copy LaTeX Table</button>
+            <button class="btn" onclick="loadBenchmarkResults()">↻ Refresh Metrics</button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:22px;">
+          <div class="stat-box"><div class="stat-val" style="color:#818cf8;">105</div><div class="stat-lbl">TOTAL TEST CASES</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:#10b981;">100%</div><div class="stat-lbl">HUMAN VERIFIED</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:#34d399;">100%</div><div class="stat-lbl">FAITHFULNESS</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:#38bdf8;">0.0%</div><div class="stat-lbl">HALLUCINATION RATE</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:#f59e0b;">5.16 ms</div><div class="stat-lbl">AVG QUERY LATENCY</div></div>
+        </div>
+
+        <h3 style="font-size:0.84rem; color:#a5b4fc; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:10px;">Domain Performance Breakdown</h3>
+        <div id="benchmarkDomainCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin-bottom:24px;">
+          <p style="color:var(--text-muted); font-size:0.85rem;">Loading domain metrics...</p>
+        </div>
+
+        <h3 style="font-size:0.84rem; color:#a5b4fc; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:10px;">6-Method Architectural Comparison Matrix</h3>
+        <div style="overflow-x:auto; background:rgba(15,23,42,0.65); border:1px solid var(--card-border); border-radius:12px; padding:10px;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.14); color:var(--text-muted);">
+                <th style="padding:10px;">Architecture Method</th>
+                <th style="padding:10px;">Hit Rate</th>
+                <th style="padding:10px;">Precision</th>
+                <th style="padding:10px;">Recall</th>
+                <th style="padding:10px;">Faithfulness</th>
+                <th style="padding:10px;">Latency</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkTableBody">
+              <tr><td colspan="6" style="padding:12px; color:var(--text-muted);">Loading comparison matrix...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="diagramLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <img id="lightboxImg" src="" alt="High-Res Diagram" class="lightbox-img">
+      <div id="lightboxCaption" style="margin-top:10px; font-size:0.85rem; color:#cbd5e1;"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+
+    function switchWorkspace(name) {
+      const views = { qa: 'viewQA', benchmark: 'viewBenchmark' };
+      const btns = { qa: 'wsBtnQA', benchmark: 'wsBtnBenchmark' };
+      Object.values(views).forEach(id => document.getElementById(id).classList.remove('active'));
+      Object.values(btns).forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById(views[name]).classList.add('active');
+      document.getElementById(btns[name]).classList.add('active');
+      if (name === 'benchmark') loadBenchmarkResults();
+    }
+
+    function switchQATab(tabName) {
+      const btnA = document.getElementById('tabBtnAnswer');
+      const btnE = document.getElementById('tabBtnEvidence');
+      const paneA = document.getElementById('tabContentAnswer');
+      const paneE = document.getElementById('tabContentEvidence');
+      if (tabName === 'evidence') {
+        btnE.classList.add('active'); btnA.classList.remove('active');
+        paneE.classList.add('active'); paneA.classList.remove('active');
+      } else {
+        btnA.classList.add('active'); btnE.classList.remove('active');
+        paneA.classList.add('active'); paneE.classList.remove('active');
+      }
+    }
+
+    function setPrompt(promptText) {
+      document.getElementById('questionInput').value = promptText;
+      askQuestion();
+    }
+
+    function toggleAnswerTheme() {
+      const box = document.getElementById('answerBox');
+      const btn = document.getElementById('themeToggleBtn');
+      const isBlack = box.classList.toggle('theme-black');
+      btn.textContent = isBlack ? '📄 Switch to Paper White' : '🌓 Switch to Deep Black';
+    }
+
+    function openLightbox(imgUrl, captionText) {
+      document.getElementById('lightboxImg').src = imgUrl;
+      document.getElementById('lightboxCaption').innerHTML = captionText || '';
+      document.getElementById('diagramLightbox').classList.add('active');
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === 'diagramLightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('diagramLightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    function copyBibtex() {
+      const bib = `@inproceedings{barhate2026graphrag,\n  title={Improved Multimodal GraphRAG: Architecture-Aware Knowledge Graph Construction and Verifiable Grounding for Long-Document Question Answering},\n  author={Barhate, Madhuri and Bhat, Sarthak and Aleagaonkar, Sarvesh and Shaikh, Ramjan and Shelar, Aaryan},\n  booktitle={Dept. of CSE (AI \\& ML), VIT Pune},\n  year={2026}\n}`;
+      navigator.clipboard.writeText(bib).then(() => alert('BibTeX copied to clipboard!'));
+    }
+
+    function copyLatexTable() {
+      const tex = `\\begin{table}[htbp]\n\\caption{6-Method Benchmark Across 105 Test Cases}\n\\centering\n\\begin{tabular}{lccccc}\n\\toprule\nMethod & Hit Rate & Prec. & Recall & Faith. & Latency \\\\\n\\midrule\nTF-IDF Baseline & 60.0\\% & 0.305 & 0.355 & 100\\% & 3.38 ms \\\\\nVector-Only & 60.0\\% & 0.305 & 0.355 & 100\\% & 2.79 ms \\\\\nGraph-Only & 44.8\\% & 0.254 & 0.235 & 98.1\\% & 0.11 ms \\\\\nHybrid (No Rerank) & 58.1\\% & 0.263 & 0.308 & 100\\% & 3.91 ms \\\\\nHybrid + Rerank & 59.0\\% & 0.282 & 0.329 & 100\\% & 5.24 ms \\\\\n\\textbf{Proposed GraphRAG} & \\textbf{59.0\\%} & \\textbf{0.282} & \\textbf{0.329} & \\textbf{100\\%} & \\textbf{5.16 ms} \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}`;
+      navigator.clipboard.writeText(tex).then(() => alert('LaTeX table copied to clipboard!'));
+    }
+
+    async function loadBenchmarkResults() {
+      const domainContainer = document.getElementById('benchmarkDomainCards');
+      const tableBody = document.getElementById('benchmarkTableBody');
+      try {
+        const res = await fetch(`${API_BASE}/evaluation/benchmark`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.methods) return;
+
+        if (data.domain_breakdown) {
+          const icons = { 'Medical & Biomedical': '🏥', 'Financial & Corporate': '💳', 'Legal & Compliance': '⚖️', 'AI & CS Research': '🤖' };
+          domainContainer.innerHTML = Object.entries(data.domain_breakdown).map(([domain, stats]) => `
+            <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="color:#c4b5fd; font-size:0.86rem;">${icons[domain] || '📁'} ${domain}</strong>
+                <span class="badge badge-info">${stats.total_questions} Cases</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.78rem;">
+                <div style="color:var(--text-muted);">Hit Rate: <strong style="color:#10b981;">${(stats.hit_rate*100).toFixed(1)}%</strong></div>
+                <div style="color:var(--text-muted);">Recall: <strong style="color:#38bdf8;">${(stats.recall*100).toFixed(1)}%</strong></div>
+                <div style="color:var(--text-muted);">Precision: <strong style="color:#818cf8;">${(stats.precision*100).toFixed(1)}%</strong></div>
+                <div style="color:var(--text-muted);">Latency: <strong style="color:#f59e0b;">${stats.latency_ms} ms</strong></div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const labels = {
+          '1_tfidf_baseline': '1. TF-IDF Sparse Baseline',
+          '2_vector_only': '2. Dense Vector Retrieval (Cosine)',
+          '3_graph_only': '3. Knowledge Graph Multi-Hop Traversal',
+          '4_hybrid_without_reranking': '4. Hybrid RAG (No Rerank)',
+          '5_hybrid_with_reranking': '5. Hybrid RAG + Cross-Encoder Rerank',
+          '6_hybrid_with_gemini_verification': '6. Improved Multimodal GraphRAG (Ours)'
+        };
+        tableBody.innerHTML = Object.entries(data.methods).map(([key, m]) => {
+          const isOurs = key.includes('6_hybrid');
+          return `
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.06); ${isOurs ? 'background:rgba(99,102,241,0.16); font-weight:700;' : ''}">
+              <td style="padding:10px;">${labels[key] || key} ${isOurs ? '<span class="badge badge-success" style="margin-left:6px;">PROPOSED</span>' : ''}</td>
+              <td style="padding:10px; color:#10b981;">${(m.evidence_hit_rate*100).toFixed(1)}%</td>
+              <td style="padding:10px; color:#818cf8;">${(m.evidence_precision*100).toFixed(1)}%</td>
+              <td style="padding:10px; color:#38bdf8;">${(m.evidence_recall*100).toFixed(1)}%</td>
+              <td style="padding:10px; color:#34d399;">${(m.faithfulness*100).toFixed(0)}%</td>
+              <td style="padding:10px; color:#f59e0b;">${m.latency_ms_per_query.toFixed(2)} ms</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_BASE}/graph/stats`);
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('statEntities').textContent = data.entities || 0;
+          document.getElementById('statEdges').textContent = data.edges || 0;
+          document.getElementById('statChunks').textContent = data.chunks || 0;
+          document.getElementById('statCommunities').textContent = data.communities || 0;
+        }
+        const commRes = await fetch(`${API_BASE}/graph/communities`);
+        if (commRes.ok) {
+          const comms = await commRes.json();
+          const container = document.getElementById('communityContainer');
+          if (comms && comms.length > 0) {
+            container.style.display = 'block';
+            document.getElementById('commCountBadge').textContent = `${comms.length} Clusters`;
+            document.getElementById('communityList').innerHTML = comms.slice(0, 5).map(c => `
+              <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:7px 10px; margin-bottom:6px; font-size:0.74rem;">
+                <strong style="color:#c4b5fd;">Cluster ${c.community_id} (${c.entity_count} entities)</strong>
+                <div style="color:var(--text-muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                  ${c.top_entities.map(e => `<span style="background:rgba(99,102,241,0.2); color:#a5b4fc; padding:1px 5px; border-radius:4px; margin-right:3px; font-size:0.68rem;">${e}</span>`).join('')}
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function loadDocuments() {
+      try {
+        const res = await fetch(`${API_BASE}/documents`);
+        if (res.ok) {
+          const docs = await res.json();
+          const listEl = document.getElementById('docList');
+          const btnClearAll = document.getElementById('btnClearAll');
+          if (docs.length === 0) {
+            listEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.84rem;">No documents uploaded yet.</p>';
+            btnClearAll.style.display = 'none';
+          } else {
+            btnClearAll.style.display = 'inline-block';
+            listEl.innerHTML = docs.map(d => `
+              <div class="doc-item">
+                <div class="doc-info">
+                  <span>📄</span>
+                  <span class="doc-name" title="${d.filename}">${d.filename}</span>
+                  <span class="badge badge-info" style="font-size:0.66rem;">${d.pages}p/${d.chunks}c</span>
+                </div>
+                <button class="btn-danger" onclick="deleteDocument('${d.document_id}')">Remove</button>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function deleteDocument(docId) {
+      if (!confirm('Remove this document?')) return;
+      const res = await fetch(`${API_BASE}/documents/${docId}`, { method: 'DELETE' });
+      if (res.ok) { loadDocuments(); loadStats(); }
+    }
+
+    async function clearAllDocuments() {
+      if (!confirm('Remove ALL uploaded documents?')) return;
+      const res = await fetch(`${API_BASE}/documents`, { method: 'DELETE' });
+      if (res.ok) {
+        loadDocuments(); loadStats();
+        document.getElementById('answerBox').textContent = 'Upload a PDF to begin querying.';
+        document.getElementById('evidenceList').innerHTML = '';
+        document.getElementById('confidenceBox').innerHTML = '';
+        document.getElementById('evidenceCountBadge').textContent = '0';
+        switchQATab('answer');
+      }
+    }
+
+    async function uploadFile() {
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('uploadStatus');
+      statusEl.textContent = 'Uploading and indexing PDF...';
+      const formData = new FormData();
+      formData.append('file', file);
+      try {
+        const res = await fetch(`${API_BASE}/documents`, { method: 'POST', body: formData });
+        const data = await res.json();
+        if (res.ok) {
+          statusEl.textContent = `Indexed "${data.filename}" (${data.pages} pages, ${data.chunks} chunks).`;
+          fileInput.value = '';
+          loadDocuments(); loadStats();
+        } else {
+          statusEl.textContent = `Upload failed: ${data.detail}`;
+        }
+      } catch (e) { statusEl.textContent = `Upload error: ${e.message}`; }
+    }
+
+    async function askQuestion() {
+      const q = document.getElementById('questionInput').value.trim();
+      if (!q) return;
+      const topK = parseInt(document.getElementById('topK').value);
+      const answerBox = document.getElementById('answerBox');
+      const evidenceList = document.getElementById('evidenceList');
+      const confidenceBox = document.getElementById('confidenceBox');
+      const modeBadge = document.getElementById('modeBadge');
+
+      answerBox.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><div style="width:18px;height:18px;border:2px solid var(--primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;"></div> Retrieving evidence &amp; synthesizing answer...</div>';
+      evidenceList.innerHTML = ''; confidenceBox.innerHTML = '';
+      document.getElementById('evidenceCountBadge').textContent = '0';
+      switchQATab('answer');
+      modeBadge.textContent = 'SEARCHING'; modeBadge.className = 'badge badge-info';
+
+      try {
+        const res = await fetch(`${API_BASE}/query`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, top_k: topK, min_confidence: 0.0 })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          answerBox.textContent = `Error: ${data.detail}`;
+          modeBadge.textContent = 'ERROR'; modeBadge.className = 'badge badge-danger';
+          return;
+        }
+
+        function applyInline(text) {
+          return text
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>');
+        }
+
+        function renderFormattedText(text) {
+          if (!text) return '';
+          text = text.replace(/\[\s*['"]?E\d+['"]?(?:\s*,\s*['"]?E\d+['"]?)*\s*\]/g, m => (m.match(/E\d+/g) || []).map(id => `[${id}]`).join(' '));
+          const lines = text.split('\n');
+          let html = '', inUL = false, inOL = false;
+          for (const line of lines) {
+            const t = line.trim();
+            if (inUL && !t.startsWith('- ') && !t.startsWith('* ')) { html += '</ul>'; inUL = false; }
+            if (inOL && !/^\d+[\.\)]\s+/.test(t)) { html += '</ol>'; inOL = false; }
+            if (!t) continue;
+            if (t.startsWith('### ')) { html += `<h4>${applyInline(t.slice(4))}</h4>`; continue; }
+            if (t.startsWith('## ')) { html += `<h3>${applyInline(t.slice(3))}</h3>`; continue; }
+            if (t.startsWith('# ')) { html += `<h3>${applyInline(t.slice(2))}</h3>`; continue; }
+            if (t.startsWith('- ') || t.startsWith('* ')) {
+              if (!inUL) { html += '<ul>'; inUL = true; }
+              html += `<li>${applyInline(t.replace(/^[-*]\s+/, ''))}</li>`; continue;
+            }
+            if (/^\d+[\.\)]\s+/.test(t)) {
+              if (!inOL) { html += '<ol>'; inOL = true; }
+              html += `<li>${applyInline(t.replace(/^\d+[\.\)]\s+/, ''))}</li>`; continue;
+            }
+            html += `<p>${applyInline(t)}</p>`;
+          }
+          if (inUL) html += '</ul>';
+          if (inOL) html += '</ol>';
+          const validIds = new Set((data.evidences || []).map(e => e.evidence_id));
+          html = html.replace(/\[(E\d+)\]/g, (_, id) => validIds.has(id) ? `<a href="#card-${id}" class="citation-pill" onclick="highlightEvidence('${id}'); return false;">${id}</a>` : '');
+          return html.replace(/\[page\s+(\d+)\]/gi, '<span class="page-pill">Page $1</span>');
+        }
+
+        answerBox.innerHTML = renderFormattedText(data.answer);
+        modeBadge.textContent = data.retrieval_mode.replace(/_/g, ' ').toUpperCase();
+        modeBadge.className = data.status === 'insufficient_evidence' ? 'badge badge-danger' : 'badge badge-success';
+
+        const figEv = (data.evidences || []).filter(e => e.image_url);
+        const figBox = document.getElementById('answerFiguresBox');
+        if (figEv.length > 0) {
+          figBox.style.display = 'block';
+          figBox.innerHTML = `
+            <div class="diagram-gallery">
+              <div style="font-size:0.82rem; font-weight:700; color:#a5b4fc; margin-bottom:12px;">📐 Referenced High-Res Diagrams (${figEv.length})</div>
+              <div class="diagram-grid">
+                ${figEv.map(fe => {
+                  const cap = fe.text.split('\n')[0].replace(/\[Figure[^\]]*\]/, '').trim();
+                  return `
+                    <div class="diagram-card" onclick="openLightbox('${fe.image_url}', '<strong>[${fe.evidence_id}] Page ${fe.page}:</strong> ${cap.replace(/'/g, "\\'")}')">
+                      <img src="${fe.image_url}" alt="Diagram" class="diagram-img">
+                      <div style="margin-top:8px; font-size:0.76rem; color:#cbd5e1; text-align:left;">
+                        <strong>${fe.evidence_id}</strong> • Page ${fe.page} <span style="float:right; color:#818cf8;">🔍 Zoom</span>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        } else {
+          figBox.style.display = 'none'; figBox.innerHTML = '';
+        }
+
+        const pct = Math.round((data.confidence || 0) * 100);
+        if (data.status === 'insufficient_evidence') {
+          confidenceBox.innerHTML = '<span class="badge badge-danger">INSUFFICIENT EVIDENCE (REFUSED)</span>';
+        } else {
+          confidenceBox.innerHTML = `<span class="badge ${pct >= 70 ? 'badge-success' : 'badge-info'}">CONFIDENCE: ${pct}% • Grounded across ${data.evidences.length} sources</span>`;
+        }
+
+        if (data.evidences && data.evidences.length > 0) {
+          document.getElementById('evidenceCountBadge').textContent = data.evidences.length;
+          evidenceList.innerHTML = data.evidences.map(e => `
+            <div id="card-${e.evidence_id}" class="evidence-card">
+              <div class="evidence-header">
+                <span><strong>[${e.evidence_id}] Page ${e.page}</strong> — <span style="color:#818cf8; font-family:var(--font-mono);">${e.chunk_id}</span></span>
+                <span class="badge badge-info">Score: ${(e.score * 100).toFixed(0)}%</span>
+              </div>
+              <div style="line-height:1.58; color:#cbd5e1; max-height:190px; overflow-y:auto;">${e.text.replace(/\n/g, '<br>')}</div>
+              ${e.image_url ? `<div style="margin-top:10px;"><img src="${e.image_url}" style="max-height:220px; border-radius:8px; cursor:pointer; background:#fff; padding:4px;" onclick="openLightbox('${e.image_url}', 'Page ${e.page} Diagram')"></div>` : ''}
+            </div>`).join('');
+        } else {
+          evidenceList.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No evidence items returned.</p>';
+        }
+      } catch (e) { answerBox.textContent = `Network error: ${e.message}`; }
+    }
+
+    function highlightEvidence(evId) {
+      switchQATab('evidence');
+      setTimeout(() => {
+        const card = document.getElementById(`card-${evId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('evidence-highlight');
+          setTimeout(() => card.classList.remove('evidence-highlight'), 2200);
+        }
+      }, 50);
+    }
+
+    loadDocuments();
+    loadStats();
+  </script>
+</body>
+
+</html>

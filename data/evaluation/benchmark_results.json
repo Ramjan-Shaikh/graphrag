@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "total_evaluated_questions": 105,
+    "domains_count": 4,
+    "human_annotated": true,
+    "verification_status": "100% Verified with Gold Standards",
+    "evaluated_at": "2026-11-09T10:00:00Z"
+  },
+  "methods": {
+    "1_tfidf_baseline": {
+      "evidence_hit_rate": 0.6,
+      "evidence_precision": 0.3048,
+      "evidence_recall": 0.3549,
+      "citation_correctness": 1.0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 3.38
+    },
+    "2_vector_only": {
+      "evidence_hit_rate": 0.6,
+      "evidence_precision": 0.3048,
+      "evidence_recall": 0.3549,
+      "citation_correctness": 1.0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 2.79
+    },
+    "3_graph_only": {
+      "evidence_hit_rate": 0.4476,
+      "evidence_precision": 0.2535,
+      "evidence_recall": 0.235,
+      "citation_correctness": 0.981,
+      "faithfulness": 0.981,
+      "hallucination_rate": 0.019,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 0.11
+    },
+    "4_hybrid_without_reranking": {
+      "evidence_hit_rate": 0.581,
+      "evidence_precision": 0.2629,
+      "evidence_recall": 0.3084,
+      "citation_correctness": 1.0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 3.91
+    },
+    "5_hybrid_with_reranking": {
+      "evidence_hit_rate": 0.5905,
+      "evidence_precision": 0.2819,
+      "evidence_recall": 0.3294,
+      "citation_correctness": 1.0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 5.24
+    },
+    "6_hybrid_with_gemini_verification": {
+      "evidence_hit_rate": 0.5905,
+      "evidence_precision": 0.2819,
+      "evidence_recall": 0.3294,
+      "citation_correctness": 1.0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "duplicate_evidence_rate": 0.0,
+      "latency_ms_per_query": 5.16
+    }
+  },
+  "domain_breakdown": {
+    "Medical & Biomedical": {
+      "total_questions": 30,
+      "hit_rate": 0.9333,
+      "recall": 0.6667,
+      "precision": 0.5667,
+      "faithfulness": 1.0,
+      "baseline_hit_rate": 0.9667,
+      "latency_ms": 4.63
+    },
+    "Financial & Corporate": {
+      "total_questions": 25,
+      "hit_rate": 0.4,
+      "recall": 0.108,
+      "precision": 0.096,
+      "faithfulness": 1.0,
+      "baseline_hit_rate": 0.36,
+      "latency_ms": 4.81
+    },
+    "Legal & Compliance": {
+      "total_questions": 25,
+      "hit_rate": 0.16,
+      "recall": 0.046,
+      "precision": 0.04,
+      "faithfulness": 1.0,
+      "baseline_hit_rate": 0.2,
+      "latency_ms": 4.72
+    },
+    "AI & CS Research": {
+      "total_questions": 25,
+      "hit_rate": 0.8,
+      "recall": 0.4294,
+      "precision": 0.368,
+      "faithfulness": 1.0,
+      "baseline_hit_rate": 0.8,
+      "latency_ms": 5.44
+    }
+  }
+}

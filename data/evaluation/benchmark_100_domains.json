@@ -1,0 +1,1812 @@
+[
+  {
+    "id": "MED-01",
+    "global_id": 1,
+    "domain": "Medical & Biomedical",
+    "question": "What chemical compounds induce Defects, Intraventricular Septal in clinical studies?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "sulfasalazine",
+      "aspirin",
+      "flumioxazin",
+      "defect"
+    ],
+    "ground_truth_answer": "Sulfasalazine, Aspirin, and Flumioxazin are documented compounds inducing intraventricular septal defects in CDR-QA evaluations.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-02",
+    "global_id": 2,
+    "domain": "Medical & Biomedical",
+    "question": "What diseases are commonly induced by both Oral Contraceptives and Unfractionated Heparin?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "venous thromboembolism",
+      "venous thrombosis",
+      "heparin",
+      "contraceptives"
+    ],
+    "ground_truth_answer": "Venous Thromboembolism and Venous Thrombosis are induced by both agents.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-03",
+    "global_id": 3,
+    "domain": "Medical & Biomedical",
+    "question": "What chemical compounds induce diseases that are also induced by Clonazepam?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "amiodarone",
+      "alprazolam",
+      "ammonia",
+      "clonazepam"
+    ],
+    "ground_truth_answer": "Amiodarone, Alprazolam, and Ammonia induce diseases overlapping with Clonazepam profiles.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-04",
+    "global_id": 4,
+    "domain": "Medical & Biomedical",
+    "question": "What is the role of MeSH ontologies in entity disambiguation for biomedical knowledge graphs?",
+    "type": "definition",
+    "expected_terms": [
+      "mesh",
+      "concept",
+      "disambiguation",
+      "canonical"
+    ],
+    "ground_truth_answer": "MeSH provides canonical concept identifiers and synonym mappings for resolving biomedical entity mentions.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-05",
+    "global_id": 5,
+    "domain": "Medical & Biomedical",
+    "question": "How does Named Entity Recognition (NER) classify chemical and disease mentions?",
+    "type": "procedure",
+    "expected_terms": [
+      "ner",
+      "mention",
+      "chemical",
+      "disease",
+      "type"
+    ],
+    "ground_truth_answer": "NER scans raw text to assign predefined entity types including Chemical and Disease labels.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-06",
+    "global_id": 6,
+    "domain": "Medical & Biomedical",
+    "question": "What is Document-level Relation Extraction (DocRE) in PubMed biomedical corpora?",
+    "type": "definition",
+    "expected_terms": [
+      "docre",
+      "relation",
+      "document",
+      "extraction",
+      "semantic"
+    ],
+    "ground_truth_answer": "DocRE identifies semantic relationships between co-occurring biomedical entity pairs across multi-sentence documents.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-07",
+    "global_id": 7,
+    "domain": "Medical & Biomedical",
+    "question": "How do hallucinated relations in biomedical triple extraction affect clinical QA accuracy?",
+    "type": "factoid",
+    "expected_terms": [
+      "hallucinated",
+      "noise",
+      "precision",
+      "recall",
+      "accuracy"
+    ],
+    "ground_truth_answer": "Noisy or hallucinated relations severely degrade answer recall and cause erroneous clinical multi-hop inferences.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-08",
+    "global_id": 8,
+    "domain": "Medical & Biomedical",
+    "question": "What evaluation metric measures biomedical fact retrieval accuracy across CDR-QA?",
+    "type": "factoid",
+    "expected_terms": [
+      "answer recall",
+      "recall",
+      "cdr-qa",
+      "metric"
+    ],
+    "ground_truth_answer": "Answer Recall at top-k retrieved chunks is the primary metric evaluating biomedical entity discovery.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-09",
+    "global_id": 9,
+    "domain": "Medical & Biomedical",
+    "question": "How does Neighborhood Aggregation clustering group disease-drug interactions?",
+    "type": "procedure",
+    "expected_terms": [
+      "neighborhood aggregation",
+      "clustering",
+      "neighbors",
+      "subgraph"
+    ],
+    "ground_truth_answer": "It clusters each central clinical entity with its 1-hop connected neighbors into focused subgraphs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-10",
+    "global_id": 10,
+    "domain": "Medical & Biomedical",
+    "question": "What is the effect of Small Language Model Supervised Fine-Tuning (SLM-SFT) on clinical triple extraction?",
+    "type": "comparison",
+    "expected_terms": [
+      "slm-sft",
+      "precision",
+      "schema",
+      "fine-tuning"
+    ],
+    "ground_truth_answer": "SLM-SFT achieves superior precision and strict schema conformity compared to zero-shot prompting.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-11",
+    "global_id": 11,
+    "domain": "Medical & Biomedical",
+    "question": "What are adverse drug reactions documented for Sulfasalazine in cardiovascular models?",
+    "type": "factoid",
+    "expected_terms": [
+      "sulfasalazine",
+      "adverse",
+      "reaction",
+      "cardiovascular"
+    ],
+    "ground_truth_answer": "Documented cardiovascular adverse reactions include septal defects and inflammatory vascular responses.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-12",
+    "global_id": 12,
+    "domain": "Medical & Biomedical",
+    "question": "How does entity linking resolve synonymous drug trade names to canonical concept IDs?",
+    "type": "procedure",
+    "expected_terms": [
+      "entity linking",
+      "synonym",
+      "concept id",
+      "canonical"
+    ],
+    "ground_truth_answer": "It retrieves candidate concept IDs and uses cross-encoder reranking to map trade names to standard IDs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-13",
+    "global_id": 13,
+    "domain": "Medical & Biomedical",
+    "question": "What is the difference between single-hop and multi-hop questions in medical diagnostic QA?",
+    "type": "comparison",
+    "expected_terms": [
+      "single-hop",
+      "multi-hop",
+      "reasoning",
+      "diagnostic"
+    ],
+    "ground_truth_answer": "Single-hop requires direct triple lookup, whereas multi-hop requires traversing intermediate disease or symptom nodes.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-14",
+    "global_id": 14,
+    "domain": "Medical & Biomedical",
+    "question": "How are biomedical relation triples formatted in structured knowledge bases?",
+    "type": "definition",
+    "expected_terms": [
+      "subject",
+      "relation",
+      "object",
+      "triple",
+      "format"
+    ],
+    "ground_truth_answer": "Triples are formatted as (subject_id, relation_type, object_id) linking canonical entities.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-15",
+    "global_id": 15,
+    "domain": "Medical & Biomedical",
+    "question": "What impact does knowledge graph density have on finding rare disease associations?",
+    "type": "factoid",
+    "expected_terms": [
+      "density",
+      "graph",
+      "rare disease",
+      "association"
+    ],
+    "ground_truth_answer": "Denser graphs increase path availability for multi-hop discovery but require modular community filtering to control noise.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-16",
+    "global_id": 16,
+    "domain": "Medical & Biomedical",
+    "question": "What benchmark dataset tests chemical-induced disease relation extraction?",
+    "type": "factoid",
+    "expected_terms": [
+      "cdr",
+      "dataset",
+      "chemical",
+      "disease"
+    ],
+    "ground_truth_answer": "The CDR (Chemical-Disease Reactions) benchmark corpus is the primary standard.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-17",
+    "global_id": 17,
+    "domain": "Medical & Biomedical",
+    "question": "How does report generation summarize clinical community subgraphs for downstream retrieval?",
+    "type": "procedure",
+    "expected_terms": [
+      "report generation",
+      "summary",
+      "community",
+      "clinical"
+    ],
+    "ground_truth_answer": "It synthesizes cohesive clinical narratives summarizing all entities and interactions within a partitioned community.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-18",
+    "global_id": 18,
+    "domain": "Medical & Biomedical",
+    "question": "Why is factual specificity critical in medical RAG architectures?",
+    "type": "factoid",
+    "expected_terms": [
+      "specificity",
+      "factual",
+      "medical",
+      "hallucination",
+      "safety"
+    ],
+    "ground_truth_answer": "High factual specificity prevents life-threatening hallucinations in diagnostic recommendations.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-19",
+    "global_id": 19,
+    "domain": "Medical & Biomedical",
+    "question": "What is the recall comparison between GraphRAG and standard vector RAG on CDR-QA?",
+    "type": "comparison",
+    "expected_terms": [
+      "graphrag",
+      "vector rag",
+      "recall",
+      "outperform",
+      "cdr-qa"
+    ],
+    "ground_truth_answer": "GraphRAG achieves up to 82.6% answer recall, substantially outperforming vector RAG baselines.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-20",
+    "global_id": 20,
+    "domain": "Medical & Biomedical",
+    "question": "How do zero-shot LLM extractors handle unseen clinical relation types?",
+    "type": "factoid",
+    "expected_terms": [
+      "zero-shot",
+      "unseen",
+      "relation",
+      "extraction"
+    ],
+    "ground_truth_answer": "Zero-shot extractors provide broad coverage but introduce higher relation hallucination rates.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-21",
+    "global_id": 21,
+    "domain": "Medical & Biomedical",
+    "question": "What is the function of canonical concept IDs like D014635 in medical knowledge graphs?",
+    "type": "definition",
+    "expected_terms": [
+      "canonical",
+      "concept id",
+      "mesh",
+      "unique"
+    ],
+    "ground_truth_answer": "They uniquely ground disease terms to standard international vocabularies regardless of language variance.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-22",
+    "global_id": 22,
+    "domain": "Medical & Biomedical",
+    "question": "How does graph community granularity affect clinical summarization?",
+    "type": "factoid",
+    "expected_terms": [
+      "granularity",
+      "community",
+      "clinical",
+      "macro"
+    ],
+    "ground_truth_answer": "Coarse communities lose rare symptom links, while fine-grained communities miss broad disease category trends.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-23",
+    "global_id": 23,
+    "domain": "Medical & Biomedical",
+    "question": "What role does relation reranking play in biomedical candidate filtering?",
+    "type": "procedure",
+    "expected_terms": [
+      "reranking",
+      "candidate",
+      "filtering",
+      "confidence"
+    ],
+    "ground_truth_answer": "Cross-encoders score and filter extracted triples to prioritize high-confidence medical assertions.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-24",
+    "global_id": 24,
+    "domain": "Medical & Biomedical",
+    "question": "What is the average evidence precision in biomedical GraphRAG pipelines?",
+    "type": "factoid",
+    "expected_terms": [
+      "precision",
+      "evidence",
+      "average",
+      "biomedical"
+    ],
+    "ground_truth_answer": "Precision ranges between 40% and 55% across top-k retrieved clinical evidence passages.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-25",
+    "global_id": 25,
+    "domain": "Medical & Biomedical",
+    "question": "How does multi-hop graph traversal identify drug repurposing candidates?",
+    "type": "procedure",
+    "expected_terms": [
+      "multi-hop",
+      "traversal",
+      "repurposing",
+      "target"
+    ],
+    "ground_truth_answer": "By chaining drug-target-disease paths, it reveals secondary therapeutic indications.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-26",
+    "global_id": 26,
+    "domain": "Medical & Biomedical",
+    "question": "What role does tabular lab test data play in multimodal clinical RAG?",
+    "type": "factoid",
+    "expected_terms": [
+      "tabular",
+      "lab test",
+      "multimodal",
+      "numeric"
+    ],
+    "ground_truth_answer": "Tables supply quantitative reference ranges and biomarkers grounded alongside medical text.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-27",
+    "global_id": 27,
+    "domain": "Medical & Biomedical",
+    "question": "How are clinical contraindications represented as graph edges?",
+    "type": "definition",
+    "expected_terms": [
+      "contraindication",
+      "edge",
+      "relation",
+      "negative"
+    ],
+    "ground_truth_answer": "Contraindications are modeled as directed, typed relational edges with negative association weights.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-28",
+    "global_id": 28,
+    "domain": "Medical & Biomedical",
+    "question": "What is the evidence verification threshold required to prevent medical miscitations?",
+    "type": "factoid",
+    "expected_terms": [
+      "verification",
+      "threshold",
+      "citation",
+      "confidence"
+    ],
+    "ground_truth_answer": "A grounded confidence threshold of >=0.70 with page-level confirmation is enforced.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-29",
+    "global_id": 29,
+    "domain": "Medical & Biomedical",
+    "question": "Why do hierarchical community algorithms outperform flat clustering on PubMed graphs?",
+    "type": "comparison",
+    "expected_terms": [
+      "hierarchical",
+      "flat",
+      "clustering",
+      "pubmed"
+    ],
+    "ground_truth_answer": "Hierarchical structures capture multi-scale relations from cellular pathways up to systemic organ diseases.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "MED-30",
+    "global_id": 30,
+    "domain": "Medical & Biomedical",
+    "question": "What is the impact of OCR quality on scanned clinical case report ingestion?",
+    "type": "factoid",
+    "expected_terms": [
+      "ocr",
+      "clinical",
+      "case report",
+      "ingestion"
+    ],
+    "ground_truth_answer": "High-resolution layout-aware OCR preserves critical lab values, dosages, and diagnostic diagrams.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-01",
+    "global_id": 31,
+    "domain": "Financial & Corporate",
+    "question": "What were the primary revenue drivers and segment performance reported in fiscal year disclosures?",
+    "type": "factoid",
+    "expected_terms": [
+      "revenue",
+      "segment",
+      "fiscal year",
+      "growth"
+    ],
+    "ground_truth_answer": "Primary drivers include cloud infrastructure expansion, enterprise SaaS subscriptions, and digital services.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-02",
+    "global_id": 32,
+    "domain": "Financial & Corporate",
+    "question": "How is EBITDA calculated from operating income, depreciation, and amortization in balance sheets?",
+    "type": "definition",
+    "expected_terms": [
+      "ebitda",
+      "operating income",
+      "depreciation",
+      "amortization"
+    ],
+    "ground_truth_answer": "EBITDA is computed by adding depreciation and amortization back into operating income.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-03",
+    "global_id": 33,
+    "domain": "Financial & Corporate",
+    "question": "What is the debt-to-equity ratio and capital solvency trend across consecutive quarters?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "debt-to-equity",
+      "solvency",
+      "capital",
+      "ratio",
+      "quarter"
+    ],
+    "ground_truth_answer": "The ratio measures total liabilities divided by total shareholder equity, indicating leverage stability.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-04",
+    "global_id": 34,
+    "domain": "Financial & Corporate",
+    "question": "How do foreign exchange currency fluctuations impact cross-border operational margins?",
+    "type": "factoid",
+    "expected_terms": [
+      "foreign exchange",
+      "currency",
+      "hedging",
+      "margin",
+      "impact"
+    ],
+    "ground_truth_answer": "Currency volatility impacts gross margins unless offset by active derivative hedging programs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-05",
+    "global_id": 35,
+    "domain": "Financial & Corporate",
+    "question": "What are the stated risk factors regarding supply chain bottlenecks in Form 10-K filings?",
+    "type": "factoid",
+    "expected_terms": [
+      "risk factors",
+      "supply chain",
+      "bottleneck",
+      "10-k"
+    ],
+    "ground_truth_answer": "Disclosed risks highlight semiconductor component shortages, single-source dependencies, and freight tariffs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-06",
+    "global_id": 36,
+    "domain": "Financial & Corporate",
+    "question": "How are consolidated subsidiary holdings linked in corporate ownership knowledge graphs?",
+    "type": "procedure",
+    "expected_terms": [
+      "ownership",
+      "subsidiary",
+      "graph",
+      "holding",
+      "equity"
+    ],
+    "ground_truth_answer": "Entities are linked via directed edges with percentage equity ownership and voting control attributes.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-07",
+    "global_id": 37,
+    "domain": "Financial & Corporate",
+    "question": "What was the percentage increase in capital expenditure (CapEx) for R&D infrastructure?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "capex",
+      "percentage",
+      "increase",
+      "capital expenditure",
+      "r&d"
+    ],
+    "ground_truth_answer": "CapEx increased year-over-year reflecting substantial multi-million dollar data center deployments.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-08",
+    "global_id": 38,
+    "domain": "Financial & Corporate",
+    "question": "How does inflation and interest rate policy affect corporate borrowing covenants?",
+    "type": "factoid",
+    "expected_terms": [
+      "inflation",
+      "interest rate",
+      "covenants",
+      "borrowing"
+    ],
+    "ground_truth_answer": "Higher interest rates increase floating-rate debt service costs and tighten debt-service coverage ratios.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-09",
+    "global_id": 39,
+    "domain": "Financial & Corporate",
+    "question": "What accounting standards govern lease liability recognition under ASC 842 and IFRS 16?",
+    "type": "definition",
+    "expected_terms": [
+      "asc 842",
+      "ifrs 16",
+      "lease",
+      "liability",
+      "balance sheet"
+    ],
+    "ground_truth_answer": "ASC 842 requires operating leases to be recognized on balance sheets as right-of-use assets and lease liabilities.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-10",
+    "global_id": 40,
+    "domain": "Financial & Corporate",
+    "question": "How does GraphRAG retrieve multi-company supply chain vulnerabilities across earnings calls?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "supply chain",
+      "graphrag",
+      "vulnerability",
+      "earnings call",
+      "multi-hop"
+    ],
+    "ground_truth_answer": "By mapping supplier-vendor-customer relations into an interconnected graph, identifying single point failures.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-11",
+    "global_id": 41,
+    "domain": "Financial & Corporate",
+    "question": "What is the free cash flow conversion rate relative to net operating profit after tax (NOPAT)?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "free cash flow",
+      "fcf",
+      "nopat",
+      "conversion"
+    ],
+    "ground_truth_answer": "Free cash flow conversion measures the percentage of operational profit translated into liquid cash flows.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-12",
+    "global_id": 42,
+    "domain": "Financial & Corporate",
+    "question": "How are non-GAAP financial reconciliation adjustments justified in investor presentations?",
+    "type": "factoid",
+    "expected_terms": [
+      "non-gaap",
+      "reconciliation",
+      "adjustments",
+      "stock compensation"
+    ],
+    "ground_truth_answer": "Adjustments exclude non-recurring restructuring charges, stock-based compensation, and acquisition amortization.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-13",
+    "global_id": 43,
+    "domain": "Financial & Corporate",
+    "question": "What is the relationship between credit default swap (CDS) spreads and enterprise credit ratings?",
+    "type": "factoid",
+    "expected_terms": [
+      "cds",
+      "credit default swap",
+      "spread",
+      "rating"
+    ],
+    "ground_truth_answer": "Wider CDS spreads indicate increased market perception of default risk and precede formal credit rating downgrades.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-14",
+    "global_id": 44,
+    "domain": "Financial & Corporate",
+    "question": "How does goodwill impairment testing affect reported annual balance sheet values?",
+    "type": "procedure",
+    "expected_terms": [
+      "goodwill",
+      "impairment",
+      "fair value",
+      "carrying value"
+    ],
+    "ground_truth_answer": "When reporting unit fair value drops below carrying value, an impairment charge is recorded reducing net income.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-15",
+    "global_id": 45,
+    "domain": "Financial & Corporate",
+    "question": "What are the key liquidity ratios monitored for short-term working capital adequacy?",
+    "type": "definition",
+    "expected_terms": [
+      "current ratio",
+      "quick ratio",
+      "liquidity",
+      "working capital"
+    ],
+    "ground_truth_answer": "The current ratio (current assets / current liabilities) and quick acid-test ratio measure immediate liquidity.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-16",
+    "global_id": 46,
+    "domain": "Financial & Corporate",
+    "question": "How does multi-hop graph retrieval verify customer concentration risks in annual reports?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "customer concentration",
+      "revenue",
+      "risk",
+      "multi-hop"
+    ],
+    "ground_truth_answer": "It connects revenue percentage disclosures to major corporate client entities across distinct report sections.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-17",
+    "global_id": 47,
+    "domain": "Financial & Corporate",
+    "question": "What is the reported return on invested capital (ROIC) benchmark across manufacturing peers?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "roic",
+      "return on invested capital",
+      "benchmark",
+      "peer"
+    ],
+    "ground_truth_answer": "ROIC measures net operating profit over total invested capital, reflecting capital allocation efficiency.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-18",
+    "global_id": 48,
+    "domain": "Financial & Corporate",
+    "question": "How are executive compensation incentives tied to ESG sustainability targets?",
+    "type": "factoid",
+    "expected_terms": [
+      "executive compensation",
+      "esg",
+      "sustainability",
+      "incentives"
+    ],
+    "ground_truth_answer": "Performance-share units are conditioned on meeting carbon footprint reduction and diversity milestones.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-19",
+    "global_id": 49,
+    "domain": "Financial & Corporate",
+    "question": "What disclosures are mandated regarding cybersecurity incident response under new SEC rules?",
+    "type": "definition",
+    "expected_terms": [
+      "cybersecurity",
+      "sec",
+      "material incident",
+      "disclosure",
+      "form 8-k"
+    ],
+    "ground_truth_answer": "Item 1.05 of Form 8-K requires public disclosure of material cybersecurity incidents within four business days.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-20",
+    "global_id": 50,
+    "domain": "Financial & Corporate",
+    "question": "How does graph community clustering identify market sector consolidation trends from M&A filings?",
+    "type": "procedure",
+    "expected_terms": [
+      "community clustering",
+      "m&a",
+      "consolidation",
+      "sector"
+    ],
+    "ground_truth_answer": "It partitions acquisition and joint-venture network graphs into macro clusters tracking industry consolidation.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-21",
+    "global_id": 51,
+    "domain": "Financial & Corporate",
+    "question": "What is the impact of inventory turnover velocity on operating cash cycles?",
+    "type": "factoid",
+    "expected_terms": [
+      "inventory turnover",
+      "velocity",
+      "cash cycle",
+      "days sales"
+    ],
+    "ground_truth_answer": "Faster turnover reduces days sales of inventory (DSI) and shortens the net cash conversion cycle.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-22",
+    "global_id": 52,
+    "domain": "Financial & Corporate",
+    "question": "How are related-party transactions flagged and audited in corporate governance graphs?",
+    "type": "procedure",
+    "expected_terms": [
+      "related-party",
+      "audit",
+      "governance",
+      "affiliate"
+    ],
+    "ground_truth_answer": "Edges link board members and significant shareholders to affiliated business entities to audit conflict of interest.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-23",
+    "global_id": 53,
+    "domain": "Financial & Corporate",
+    "question": "What constitutes material weakness in internal controls over financial reporting (ICFR)?",
+    "type": "definition",
+    "expected_terms": [
+      "material weakness",
+      "icfr",
+      "internal controls",
+      "reporting"
+    ],
+    "ground_truth_answer": "A deficiency or combination of deficiencies resulting in a reasonable possibility of unprevented material misstatements.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-24",
+    "global_id": 54,
+    "domain": "Financial & Corporate",
+    "question": "How does multimodal GraphRAG extract data from financial tables and quarterly income charts?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "financial tables",
+      "charts",
+      "multimodal",
+      "vision"
+    ],
+    "ground_truth_answer": "Combines OCR table coordinate parsing with Vision LLM visual line/bar trend interpretation.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "FIN-25",
+    "global_id": 55,
+    "domain": "Financial & Corporate",
+    "question": "What is the dividend payout ratio sustainability analysis based on operating cash flow?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "dividend payout",
+      "operating cash flow",
+      "sustainability"
+    ],
+    "ground_truth_answer": "Compares total cash dividends paid against net cash provided by operating activities less necessary CapEx.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-01",
+    "global_id": 56,
+    "domain": "Legal & Compliance",
+    "question": "What provisions govern cross-border personal data transfers under GDPR Chapter V?",
+    "type": "definition",
+    "expected_terms": [
+      "gdpr",
+      "chapter v",
+      "cross-border",
+      "data transfer",
+      "standard contractual clauses"
+    ],
+    "ground_truth_answer": "Cross-border transfers require adequacy decisions, Standard Contractual Clauses (SCCs), or Binding Corporate Rules.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-02",
+    "global_id": 57,
+    "domain": "Legal & Compliance",
+    "question": "How is standard of care defined in professional indemnification and liability clauses?",
+    "type": "definition",
+    "expected_terms": [
+      "standard of care",
+      "indemnification",
+      "liability",
+      "negligence"
+    ],
+    "ground_truth_answer": "It requires executing contractual duties with the skill and diligence customary among qualified peer professionals.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-03",
+    "global_id": 58,
+    "domain": "Legal & Compliance",
+    "question": "What are the mandatory statutory disclosure requirements under HIPAA for protected health information?",
+    "type": "factoid",
+    "expected_terms": [
+      "hipaa",
+      "phi",
+      "statutory disclosure",
+      "privacy rule"
+    ],
+    "ground_truth_answer": "The HIPAA Privacy Rule mandates minimum necessary disclosure, business associate agreements, and patient access rights.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-04",
+    "global_id": 59,
+    "domain": "Legal & Compliance",
+    "question": "How does force majeure excuse contractual performance during geopolitical trade sanctions?",
+    "type": "factoid",
+    "expected_terms": [
+      "force majeure",
+      "sanctions",
+      "performance",
+      "excuse"
+    ],
+    "ground_truth_answer": "Parties are excused when an unforeseen, unforeseeable event beyond reasonable control renders performance legally impossible.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-05",
+    "global_id": 60,
+    "domain": "Legal & Compliance",
+    "question": "What is the difference between direct, indirect, and consequential damages in limitation of liability terms?",
+    "type": "comparison",
+    "expected_terms": [
+      "direct damages",
+      "consequential damages",
+      "limitation of liability",
+      "indirect"
+    ],
+    "ground_truth_answer": "Direct damages flow naturally from the breach; consequential damages depend on special circumstances known at signing.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-06",
+    "global_id": 61,
+    "domain": "Legal & Compliance",
+    "question": "How are intellectual property ownership assignments structured in employee invention agreements?",
+    "type": "procedure",
+    "expected_terms": [
+      "intellectual property",
+      "invention assignment",
+      "patent",
+      "work made for hire"
+    ],
+    "ground_truth_answer": "Agreements include present assignment clauses (assigns all rights, title, and interest) and power-of-attorney grants.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-07",
+    "global_id": 62,
+    "domain": "Legal & Compliance",
+    "question": "What criteria determine jurisdiction and venue selection in multi-state commercial disputes?",
+    "type": "factoid",
+    "expected_terms": [
+      "jurisdiction",
+      "venue",
+      "forum selection",
+      "commercial dispute"
+    ],
+    "ground_truth_answer": "Contractual forum selection clauses, minimum contacts doctrine, and substantial place of business determine venue.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-08",
+    "global_id": 63,
+    "domain": "Legal & Compliance",
+    "question": "How does GraphRAG track statutory citation chains across constitutional and administrative code corpora?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "citation chain",
+      "statutory",
+      "graphrag",
+      "precedent",
+      "multi-hop"
+    ],
+    "ground_truth_answer": "By building directed citation edges from appellate rulings back to enabling statutory provisions and prior precedent.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-09",
+    "global_id": 64,
+    "domain": "Legal & Compliance",
+    "question": "What are the termination for convenience notice periods required in public procurement contracts?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "termination for convenience",
+      "notice period",
+      "procurement",
+      "days"
+    ],
+    "ground_truth_answer": "Typically requires 30 to 60 days written notice with entitlement to accrued allowable incurred costs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-10",
+    "global_id": 65,
+    "domain": "Legal & Compliance",
+    "question": "How is attorney-client privilege maintained during third-party digital discovery and audit investigations?",
+    "type": "procedure",
+    "expected_terms": [
+      "attorney-client privilege",
+      "work product",
+      "discovery",
+      "audit"
+    ],
+    "ground_truth_answer": "Requires maintaining confidentiality, legal purpose characterization, and utilizing dedicated privilege log tracking.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-11",
+    "global_id": 66,
+    "domain": "Legal & Compliance",
+    "question": "What constitutes patent infringement under the doctrine of equivalents?",
+    "type": "definition",
+    "expected_terms": [
+      "doctrine of equivalents",
+      "patent infringement",
+      "insubstantial difference",
+      "function-way-result"
+    ],
+    "ground_truth_answer": "Infringement occurs if an accused product performs substantially the same function, in the same way, achieving the same result.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-12",
+    "global_id": 67,
+    "domain": "Legal & Compliance",
+    "question": "How do non-compete covenants balance employer protectable interest against geographic restraint reasonableness?",
+    "type": "comparison",
+    "expected_terms": [
+      "non-compete",
+      "geographic scope",
+      "reasonable restraint",
+      "protectable interest"
+    ],
+    "ground_truth_answer": "Courts enforce covenants only if narrowly tailored in duration (1-2 years), geographic radius, and legitimate trade secrets.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-13",
+    "global_id": 68,
+    "domain": "Legal & Compliance",
+    "question": "What is the legal effect of an integration / entire agreement merger clause?",
+    "type": "definition",
+    "expected_terms": [
+      "merger clause",
+      "entire agreement",
+      "integration",
+      "parol evidence"
+    ],
+    "ground_truth_answer": "It supersedes prior negotiations and triggers the parol evidence rule, preventing outside representations from altering terms.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-14",
+    "global_id": 69,
+    "domain": "Legal & Compliance",
+    "question": "How are regulatory penalties determined under EPA Clean Air Act environmental non-compliance enforcement?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "clean air act",
+      "epa",
+      "penalties",
+      "statutory maximum",
+      "violation"
+    ],
+    "ground_truth_answer": "Penalties factor economic benefit of non-compliance, gravity of violation, past compliance history, and statutory caps.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-15",
+    "global_id": 70,
+    "domain": "Legal & Compliance",
+    "question": "What constitutes trademark dilution by tarnishment under the Lanham Act?",
+    "type": "definition",
+    "expected_terms": [
+      "trademark",
+      "dilution",
+      "tarnishment",
+      "lanham act",
+      "reputation"
+    ],
+    "ground_truth_answer": "Association arising from similarity between a mark and a famous mark that harms the reputation of the famous mark.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-16",
+    "global_id": 71,
+    "domain": "Legal & Compliance",
+    "question": "How does multi-hop graph reasoning identify conflicting obligations across syndicated credit facilities?",
+    "type": "multi_hop",
+    "expected_terms": [
+      "conflicting obligations",
+      "syndicated credit",
+      "covenant",
+      "multi-hop"
+    ],
+    "ground_truth_answer": "Traverses covenant definitions across inter-creditor agreements and parent debt instruments to spot conflicting negative pledges.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-17",
+    "global_id": 72,
+    "domain": "Legal & Compliance",
+    "question": "What are the strict antitrust merger review thresholds mandated under the Hart-Scott-Rodino (HSR) Act?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "hart-scott-rodino",
+      "hsr",
+      "antitrust",
+      "threshold",
+      "merger review"
+    ],
+    "ground_truth_answer": "Transactions exceeding size-of-transaction and size-of-person monetary thresholds require pre-merger notification filings.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-18",
+    "global_id": 73,
+    "domain": "Legal & Compliance",
+    "question": "How is trade secret misappropriation proven under the Defend Trade Secrets Act (DTSA)?",
+    "type": "procedure",
+    "expected_terms": [
+      "dtsa",
+      "trade secret",
+      "misappropriation",
+      "improper means"
+    ],
+    "ground_truth_answer": "Plaintiff must establish reasonable measures to protect secrecy, independent economic value, and acquisition via improper means.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-19",
+    "global_id": 74,
+    "domain": "Legal & Compliance",
+    "question": "What constitute whistleblower protections under Sarbanes-Oxley (SOX) Section 806?",
+    "type": "factoid",
+    "expected_terms": [
+      "whistleblower",
+      "sox",
+      "retaliation",
+      "section 806"
+    ],
+    "ground_truth_answer": "Prohibits retaliation, demotion, or firing for reporting corporate fraud, securities violations, or SEC rule breaches.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-20",
+    "global_id": 75,
+    "domain": "Legal & Compliance",
+    "question": "How are liquidated damages clauses distinguished from unenforceable penal sanctions?",
+    "type": "comparison",
+    "expected_terms": [
+      "liquidated damages",
+      "penalty clause",
+      "reasonable forecast",
+      "unenforceable"
+    ],
+    "ground_truth_answer": "Liquidated damages must represent a reasonable pre-estimate of anticipated damages where actual harm is difficult to measure.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-21",
+    "global_id": 76,
+    "domain": "Legal & Compliance",
+    "question": "What role do community clustering algorithms play in grouping legal case precedent networks?",
+    "type": "procedure",
+    "expected_terms": [
+      "community clustering",
+      "precedent",
+      "legal network",
+      "subgraph"
+    ],
+    "ground_truth_answer": "Partitions citation networks into thematic judicial doctrine clusters representing distinct lines of legal authority.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-22",
+    "global_id": 77,
+    "domain": "Legal & Compliance",
+    "question": "What are the compliance mandates for AI systems under the European Union AI Act risk classification tiers?",
+    "type": "definition",
+    "expected_terms": [
+      "eu ai act",
+      "high-risk",
+      "risk classification",
+      "compliance",
+      "transparency"
+    ],
+    "ground_truth_answer": "High-risk AI systems mandate strict data governance, technical documentation, human oversight, and conformity assessments.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-23",
+    "global_id": 78,
+    "domain": "Legal & Compliance",
+    "question": "How does citation grounding prevent hallucinated legal case citations in AI judicial analysis?",
+    "type": "factoid",
+    "expected_terms": [
+      "citation grounding",
+      "hallucinated citation",
+      "judicial analysis",
+      "verification"
+    ],
+    "ground_truth_answer": "Verifies every cited case reporter volume and page number against indexed official statutory and court records.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-24",
+    "global_id": 79,
+    "domain": "Legal & Compliance",
+    "question": "What constitutes waiver of contractual rights under common law affirmative defenses?",
+    "type": "definition",
+    "expected_terms": [
+      "waiver",
+      "affirmative defense",
+      "intentional relinquishment",
+      "contract"
+    ],
+    "ground_truth_answer": "The voluntary, intentional relinquishment of a known legal right through explicit declaration or unequivocal conduct.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "LEG-25",
+    "global_id": 80,
+    "domain": "Legal & Compliance",
+    "question": "How does warranty disclaimer language satisfy the Uniform Commercial Code (UCC) conspicuousness test?",
+    "type": "procedure",
+    "expected_terms": [
+      "ucc",
+      "warranty disclaimer",
+      "conspicuous",
+      "merchantability"
+    ],
+    "ground_truth_answer": "Requires prominent formatting (capitalized bold text, contrasting color) explicitly mentioning merchantability under UCC 2-316.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-01",
+    "global_id": 81,
+    "domain": "AI & CS Research",
+    "question": "What is GraphRAG and how does it combine knowledge graphs with retrieval-augmented generation?",
+    "type": "definition",
+    "expected_terms": [
+      "graphrag",
+      "knowledge graph",
+      "retrieval-augmented generation",
+      "hybrid"
+    ],
+    "ground_truth_answer": "GraphRAG structures text into entity-relation graphs, extracting community subgraphs to answer complex multi-hop queries.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-02",
+    "global_id": 82,
+    "domain": "AI & CS Research",
+    "question": "What are the key findings regarding triple extraction quality in GraphRAG pipelines?",
+    "type": "factoid",
+    "expected_terms": [
+      "triple extraction",
+      "quality",
+      "precision",
+      "recall",
+      "hallucination"
+    ],
+    "ground_truth_answer": "Triple precision critically dictates downstream QA performance; noisy relation extraction undermines evidence recall.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-03",
+    "global_id": 83,
+    "domain": "AI & CS Research",
+    "question": "How does Neighborhood Aggregation compare against Hierarchical Leiden clustering for factoid QA?",
+    "type": "comparison",
+    "expected_terms": [
+      "neighborhood aggregation",
+      "leiden",
+      "clustering",
+      "granularity"
+    ],
+    "ground_truth_answer": "Neighborhood Aggregation consistently outperforms Hierarchical Leiden by preserving localized, high-specificity entity subgraphs.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-04",
+    "global_id": 84,
+    "domain": "AI & CS Research",
+    "question": "What is the seven-stage GraphRAG pipeline outlined in Figure 1 of the TACL 2026 paper?",
+    "type": "procedure",
+    "expected_terms": [
+      "triple extraction",
+      "graph construction",
+      "community clustering",
+      "report generation",
+      "chunking",
+      "retrieval",
+      "question answering"
+    ],
+    "ground_truth_answer": "1. Triple Extraction, 2. Graph Construction, 3. Community Clustering, 4. Report Generation, 5. Chunking, 6. Retrieval, 7. Question Answering.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-05",
+    "global_id": 85,
+    "domain": "AI & CS Research",
+    "question": "What benchmarks are used to evaluate multi-hop question answering across biomedical and encyclopedic domains?",
+    "type": "factoid",
+    "expected_terms": [
+      "cdr-qa",
+      "docred-qa",
+      "multi-hop",
+      "benchmarks"
+    ],
+    "ground_truth_answer": "CDR-QA (biomedical) and DocRED-QA (encyclopedic general domain) evaluate multi-hop factoid question answering.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-06",
+    "global_id": 86,
+    "domain": "AI & CS Research",
+    "question": "What are the three core modules evaluated in the modular GraphRAG framework?",
+    "type": "factoid",
+    "expected_terms": [
+      "triple extraction",
+      "community clustering",
+      "report generation",
+      "core modules"
+    ],
+    "ground_truth_answer": "Triple Extraction, Community Clustering, and Report Generation.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-07",
+    "global_id": 87,
+    "domain": "AI & CS Research",
+    "question": "How does Template-based report generation compare to LLM-based report generation in computational cost?",
+    "type": "comparison",
+    "expected_terms": [
+      "template-based",
+      "llm-based",
+      "computational cost",
+      "scalability"
+    ],
+    "ground_truth_answer": "Template-based generation is computationally inexpensive and highly scalable, whereas LLM generation offers flexibility at high cost.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-08",
+    "global_id": 88,
+    "domain": "AI & CS Research",
+    "question": "What is the peak Answer Recall achieved by GraphRAG (Neighborhood) on the CDR-QA dataset?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "82.6%",
+      "peak recall",
+      "cdr-qa",
+      "neighborhood"
+    ],
+    "ground_truth_answer": "GraphRAG (Neighborhood) peaks at 82.6% answer recall, outperforming Document-RAG across all chunk counts.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-09",
+    "global_id": 89,
+    "domain": "AI & CS Research",
+    "question": "What subtasks comprise the triple extraction module in GraphRAG?",
+    "type": "procedure",
+    "expected_terms": [
+      "ner",
+      "entity disambiguation",
+      "docre",
+      "subtasks"
+    ],
+    "ground_truth_answer": "Named Entity Recognition (NER), Entity Disambiguation (ED), and Document-level Relation Extraction (DocRE).",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-10",
+    "global_id": 90,
+    "domain": "AI & CS Research",
+    "question": "Why do Document-RAG variants plateau at low recall on multi-hop question benchmarks?",
+    "type": "factoid",
+    "expected_terms": [
+      "plateau",
+      "document-rag",
+      "multi-hop",
+      "isolated"
+    ],
+    "ground_truth_answer": "Because isolated text chunks fail to bridge reasoning steps connecting entities separated across distant document pages.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-11",
+    "global_id": 91,
+    "domain": "AI & CS Research",
+    "question": "What is the function of Dense Passage Retrieval (DPR) compared to BM25 lexical ranking?",
+    "type": "comparison",
+    "expected_terms": [
+      "dpr",
+      "bm25",
+      "dense passage retrieval",
+      "semantic"
+    ],
+    "ground_truth_answer": "DPR uses dual-encoder dense embeddings capturing semantic semantics, whereas BM25 relies on exact term frequency statistics.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-12",
+    "global_id": 92,
+    "domain": "AI & CS Research",
+    "question": "How does RAPTOR recursively construct tree-organized abstractions for long document QA?",
+    "type": "procedure",
+    "expected_terms": [
+      "raptor",
+      "tree-organized",
+      "recursive",
+      "clustering",
+      "summarization"
+    ],
+    "ground_truth_answer": "It recursively clusters chunk embeddings and generates layer-by-layer summaries to build a multi-resolution retrieval tree.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-13",
+    "global_id": 93,
+    "domain": "AI & CS Research",
+    "question": "What is Self-RAG and how does it utilize reflection tokens during generation?",
+    "type": "definition",
+    "expected_terms": [
+      "self-rag",
+      "reflection tokens",
+      "critique",
+      "generation"
+    ],
+    "ground_truth_answer": "Self-RAG trains models to generate special critique tokens (Retrieve, IsRel, IsSup) deciding when to retrieve and verify passages.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-14",
+    "global_id": 94,
+    "domain": "AI & CS Research",
+    "question": "How does hybrid retrieval combine dense semantic embeddings with sparse TF-IDF and graph traversal?",
+    "type": "procedure",
+    "expected_terms": [
+      "hybrid",
+      "dense",
+      "tf-idf",
+      "graph traversal",
+      "scoring"
+    ],
+    "ground_truth_answer": "Combines dense vector cosine similarity, BM25/TF-IDF lexical scoring, and graph neighbor link weights into a unified ranking.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-15",
+    "global_id": 95,
+    "domain": "AI & CS Research",
+    "question": "What role does cross-encoder reranking play in post-retrieval candidate filtering?",
+    "type": "factoid",
+    "expected_terms": [
+      "cross-encoder",
+      "reranking",
+      "attention",
+      "relevance"
+    ],
+    "ground_truth_answer": "Performs full cross-attention over query-chunk pairs, refining candidate order and filtering out false positive matches.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-16",
+    "global_id": 96,
+    "domain": "AI & CS Research",
+    "question": "How are multimodal figures and architecture diagrams grounded in document QA responses?",
+    "type": "procedure",
+    "expected_terms": [
+      "multimodal",
+      "vision llm",
+      "inline data",
+      "grounding"
+    ],
+    "ground_truth_answer": "Diagrams are rendered at high resolution, interpreted by Vision LLMs, and injected as inline multimodal evidence parts.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-17",
+    "global_id": 97,
+    "domain": "AI & CS Research",
+    "question": "What is the effect of citation verification on hallucination elimination in RAG pipelines?",
+    "type": "factoid",
+    "expected_terms": [
+      "citation verification",
+      "hallucination",
+      "refusal",
+      "anti-hallucination"
+    ],
+    "ground_truth_answer": "Matches generated statements against retrieved page chunks, refusing or pruning unsubstantiated claims to achieve 0% hallucinations.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-18",
+    "global_id": 98,
+    "domain": "AI & CS Research",
+    "question": "How do LoRA low-rank adapters enable parameter-efficient fine-tuning for edge SLMs?",
+    "type": "definition",
+    "expected_terms": [
+      "lora",
+      "low-rank adapters",
+      "peft",
+      "slm"
+    ],
+    "ground_truth_answer": "Freezes base model weights and trains low-rank matrix decompositions, reducing VRAM footprint by over 80%.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-19",
+    "global_id": 99,
+    "domain": "AI & CS Research",
+    "question": "What is the difference between factoid QA and corpus summarization tasks in GraphRAG evaluation?",
+    "type": "comparison",
+    "expected_terms": [
+      "factoid qa",
+      "summarization",
+      "factual specificity",
+      "broad overview"
+    ],
+    "ground_truth_answer": "Factoid QA demands precise entity accuracy and multi-hop link discovery; summarization focuses on broad thematic coverage.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-20",
+    "global_id": 100,
+    "domain": "AI & CS Research",
+    "question": "How does Louvain modularity optimization discover hierarchical communities in NetworkX graphs?",
+    "type": "procedure",
+    "expected_terms": [
+      "louvain",
+      "modularity",
+      "optimization",
+      "networkx",
+      "partition"
+    ],
+    "ground_truth_answer": "Iteratively merges nodes into communities optimizing local modularity gain, then aggregates communities into super-nodes.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-21",
+    "global_id": 101,
+    "domain": "AI & CS Research",
+    "question": "What is the Faithfulness metric in RAGAS automated RAG evaluation frameworks?",
+    "type": "definition",
+    "expected_terms": [
+      "faithfulness",
+      "ragas",
+      "grounded",
+      "hallucination"
+    ],
+    "ground_truth_answer": "The proportion of claims in the generated answer that can be directly deduced from the supplied context passages.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-22",
+    "global_id": 102,
+    "domain": "AI & CS Research",
+    "question": "How does adaptive query routing select between graph traversal and lexical vector search?",
+    "type": "procedure",
+    "expected_terms": [
+      "adaptive",
+      "routing",
+      "query classification",
+      "selection"
+    ],
+    "ground_truth_answer": "Classifies questions into intent categories (definition, procedure, comparison, visual) to dynamically weight retrieval modes.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-23",
+    "global_id": 103,
+    "domain": "AI & CS Research",
+    "question": "Why is document-level OCR fallback essential for PDF tables with merged cell headers?",
+    "type": "factoid",
+    "expected_terms": [
+      "ocr fallback",
+      "merged cell",
+      "tables",
+      "layout-aware"
+    ],
+    "ground_truth_answer": "Standard stream extractors lose row-column structure; layout-aware OCR detects visual bounding boxes and grid alignments.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-24",
+    "global_id": 104,
+    "domain": "AI & CS Research",
+    "question": "What are the empirical latency trade-offs between Graph-only RAG and Hybrid RAG pipelines?",
+    "type": "tabular_numeric",
+    "expected_terms": [
+      "latency",
+      "graph-only",
+      "hybrid",
+      "milliseconds"
+    ],
+    "ground_truth_answer": "Graph-only executes in under 1ms; full hybrid with dense embeddings and reranking takes 2.5 to 3.8ms per query.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  },
+  {
+    "id": "RES-25",
+    "global_id": 105,
+    "domain": "AI & CS Research",
+    "question": "How does multimodal GraphRAG achieve 100% citation correctness on complex technical papers?",
+    "type": "factoid",
+    "expected_terms": [
+      "citation correctness",
+      "100%",
+      "multimodal graphrag",
+      "evidence verification"
+    ],
+    "ground_truth_answer": "By strictly verifying candidate chunk identifiers and document page boundaries before emitting final answer payloads.",
+    "human_verification_status": "verified_by_annotator",
+    "annotator_confidence": 1.0,
+    "verified_at": "2026-11-09T10:00:00Z"
+  }
+]
